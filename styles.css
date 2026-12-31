@@ -1,0 +1,1168 @@
+/* ============================================================================
+   Piano Chord Studio — Responsive Conservatory Atelier Styles
+   Designed for iPhone, iPad, and Mac
+   ============================================================================ */
+
+:root {
+  --bg: #0b0e14;
+  --bg-elevated: #121722;
+  --bg-card: #161c2a;
+  --bg-card-alt: #1b2234;
+  --border: rgba(148, 163, 184, 0.16);
+  --border-strong: rgba(148, 163, 184, 0.30);
+  --text: #f8fafc;
+  --text-muted: #94a3b8;
+  --text-dim: #64748b;
+
+  --rh: #38bdf8;
+  --rh-bg: rgba(56, 189, 248, 0.14);
+  --rh-border: rgba(56, 189, 248, 0.42);
+
+  --lh: #f59e0b;
+  --lh-bg: rgba(245, 158, 11, 0.14);
+  --lh-border: rgba(245, 158, 11, 0.42);
+
+  --good: #34d399;
+  --good-bg: rgba(52, 211, 153, 0.13);
+  --bad: #fb7185;
+  --bad-bg: rgba(251, 113, 133, 0.13);
+
+  --radius-lg: 18px;
+  --radius-md: 12px;
+  --radius-sm: 9px;
+  --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background:
+    radial-gradient(900px 420px at 12% -8%, rgba(56, 189, 248, 0.11), transparent 60%),
+    radial-gradient(800px 420px at 88% -8%, rgba(245, 158, 11, 0.09), transparent 60%),
+    var(--bg);
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: calc(28px + env(safe-area-inset-bottom));
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+button, input {
+  font-family: inherit;
+  touch-action: manipulation;
+}
+
+.app-shell {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 16px 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ---------- Header ---------- */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #1e293b, #0f172a);
+  border: 1px solid var(--border-strong);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  flex-shrink: 0;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.brand p {
+  margin: 2px 0 0;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.header-legend {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.legend-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 650;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.legend-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.legend-dot.lh { background: var(--lh); box-shadow: 0 0 8px var(--lh); }
+.legend-dot.rh { background: var(--rh); box-shadow: 0 0 8px var(--rh); }
+
+/* ---------- Control Bar (Chord Input + Hand Selector) ---------- */
+.controls-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 14px 16px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.controls-top {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.25fr) auto auto;
+  gap: 12px;
+  align-items: end;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.chord-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.chord-input {
+  width: 100%;
+  height: 46px;
+  padding: 0 92px 0 14px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border-strong);
+  background: #0d111a;
+  color: var(--text);
+  font-size: 16px; /* Prevents iOS Safari zoom on focus */
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  outline: none;
+  transition: border-color 0.18s, box-shadow 0.18s;
+}
+
+.chord-input:focus {
+  border-color: var(--rh);
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+}
+
+.chord-input.is-invalid {
+  border-color: var(--bad);
+  box-shadow: 0 0 0 3px rgba(251, 113, 133, 0.18);
+}
+
+.chord-input-badge {
+  position: absolute;
+  right: 10px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 8px;
+  background: rgba(52, 211, 153, 0.14);
+  color: var(--good);
+  pointer-events: none;
+  max-width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chord-input-badge.error {
+  background: var(--bad-bg);
+  color: var(--bad);
+}
+
+/* Hand Segmented Control */
+.segmented {
+  display: inline-grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  background: #0d111a;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 4px;
+  gap: 4px;
+  height: 46px;
+}
+
+.seg-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 0 14px;
+  border-radius: 9px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all 0.16s ease;
+  white-space: nowrap;
+}
+
+.seg-btn:hover {
+  color: var(--text);
+}
+
+.seg-btn.active[data-hand="left"] {
+  background: var(--lh-bg);
+  color: #fde68a;
+  box-shadow: inset 0 0 0 1px var(--lh-border);
+}
+
+.seg-btn.active[data-hand="right"] {
+  background: var(--rh-bg);
+  color: #bae6fd;
+  box-shadow: inset 0 0 0 1px var(--rh-border);
+}
+
+.seg-btn.active[data-hand="both"] {
+  background: linear-gradient(90deg, rgba(245, 158, 11, 0.22), rgba(56, 189, 248, 0.22));
+  color: #ffffff;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+}
+
+.picker-toggle-btn {
+  height: 46px;
+  padding: 0 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card-alt);
+  color: var(--text);
+  font-size: 0.84rem;
+  font-weight: 650;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.picker-toggle-btn:hover,
+.picker-toggle-btn.active {
+  border-color: var(--rh);
+  background: rgba(56, 189, 248, 0.12);
+}
+
+/* Quick Popular Chords Row */
+.quick-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.quick-row::-webkit-scrollbar { display: none; }
+
+.quick-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  flex-shrink: 0;
+  margin-right: 4px;
+}
+
+.chip-btn {
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 650;
+  padding: 6px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.15s ease;
+}
+
+.chip-btn:hover {
+  color: var(--text);
+  border-color: var(--border-strong);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.chip-btn.active {
+  color: #ffffff;
+  border-color: var(--rh);
+  background: var(--rh-bg);
+}
+
+/* Collapsible Touch-Friendly Root + Quality Builder */
+.chord-picker-drawer {
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.chord-picker-drawer.open {
+  display: flex;
+}
+
+.picker-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.picker-row-title {
+  width: 58px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  flex-shrink: 0;
+}
+
+.picker-btn {
+  min-width: 40px;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: #0e131d;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.picker-btn:hover {
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+
+.picker-btn.active {
+  background: var(--rh-bg);
+  border-color: var(--rh);
+  color: #e0f2fe;
+}
+
+/* ---------- 5-Voicing Jump Bar ---------- */
+.voicing-nav-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.voicing-nav-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.voicing-nav-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--text-muted);
+}
+
+.voicing-step-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.step-btn {
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 9px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card-alt);
+  color: var(--text);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.14s ease;
+}
+
+.step-btn:hover {
+  border-color: var(--rh);
+  background: rgba(56, 189, 248, 0.12);
+}
+
+.voicing-pills {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.voicing-pill {
+  text-align: left;
+  padding: 10px 11px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border);
+  background: #0e131e;
+  color: var(--text-muted);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  transition: all 0.16s ease;
+  position: relative;
+}
+
+.voicing-pill:hover {
+  border-color: var(--border-strong);
+  color: var(--text);
+  background: #141b29;
+}
+
+.voicing-pill.active {
+  background: linear-gradient(160deg, rgba(56, 189, 248, 0.16), rgba(14, 19, 30, 0.95));
+  border-color: var(--rh);
+  color: var(--text);
+  box-shadow: 0 6px 18px rgba(14, 165, 233, 0.16);
+}
+
+.voicing-pill.active.hand-left {
+  background: linear-gradient(160deg, rgba(245, 158, 11, 0.18), rgba(14, 19, 30, 0.95));
+  border-color: var(--lh);
+  box-shadow: 0 6px 18px rgba(245, 158, 11, 0.16);
+}
+
+.voicing-pill-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.voicing-num {
+  width: 21px;
+  height: 21px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text);
+  font-size: 0.75rem;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.voicing-pill.active .voicing-num {
+  background: var(--rh);
+  color: #082f49;
+}
+
+.voicing-pill.active.hand-left .voicing-num {
+  background: var(--lh);
+  color: #451a03;
+}
+
+.voicing-pill-name {
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: inherit;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.voicing-name-short {
+  display: none;
+}
+
+.voicing-pill-tag {
+  font-size: 0.71rem;
+  color: var(--text-dim);
+  padding-left: 27px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.voicing-pill.active .voicing-pill-tag {
+  color: var(--text-muted);
+}
+
+/* ---------- Piano Keyboard Stage Card ---------- */
+.stage-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.stage-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.chord-headline {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.chord-title-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.chord-symbol {
+  font-size: 1.7rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+}
+
+.voicing-badge {
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+}
+
+.style-badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.voicing-desc {
+  margin: 2px 0 0;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+  max-width: 680px;
+}
+
+.stage-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.play-btn {
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 11px;
+  border: none;
+  background: linear-gradient(135deg, #38bdf8, #0284c7);
+  color: #ffffff;
+  font-size: 0.86rem;
+  font-weight: 750;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  box-shadow: 0 6px 18px rgba(2, 132, 199, 0.35);
+  transition: transform 0.12s ease, filter 0.15s ease;
+}
+
+.play-btn:hover { filter: brightness(1.08); }
+.play-btn:active { transform: scale(0.97); }
+
+.secondary-btn {
+  height: 40px;
+  padding: 0 13px;
+  border-radius: 11px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card-alt);
+  color: var(--text);
+  font-size: 0.82rem;
+  font-weight: 650;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.14s ease;
+}
+
+.secondary-btn:hover {
+  border-color: var(--rh);
+  background: rgba(56, 189, 248, 0.1);
+}
+
+.secondary-btn.active {
+  border-color: var(--rh);
+  background: var(--rh-bg);
+  color: #e0f2fe;
+}
+
+/* Piano SVG Container */
+.piano-viewport {
+  width: 100%;
+  background: linear-gradient(180deg, #0c1018 0%, #0f1522 100%);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 10px 8px 4px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.piano-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.piano-key {
+  transition: filter 0.12s ease;
+}
+.piano-key:hover {
+  filter: brightness(1.07);
+}
+.piano-key.is-pulsing {
+  filter: brightness(1.38) drop-shadow(0 0 8px rgba(255, 255, 255, 0.5));
+}
+
+/* Finger-by-Finger Breakdown Strip */
+.finger-breakdown {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: stretch;
+}
+
+.hand-notes-group {
+  flex: 1 1 280px;
+  background: #0f1420;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hand-notes-group.lh { border-left: 3px solid var(--lh); }
+.hand-notes-group.rh { border-left: 3px solid var(--rh); }
+
+.hand-notes-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  font-size: 0.76rem;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.hand-notes-header.lh { color: #fcd34d; }
+.hand-notes-header.rh { color: #7dd3fc; }
+
+.fingering-sequence {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-weight: 650;
+}
+
+.note-pills-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.note-finger-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 10px 5px 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.note-finger-pill:hover {
+  border-color: var(--border-strong);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.finger-circle {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.finger-circle.lh { background: #b45309; border: 1.5px solid #fde68a; }
+.finger-circle.rh { background: #0369a1; border: 1.5px solid #bae6fd; }
+
+.note-pill-text {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.note-pill-deg {
+  font-size: 0.72rem;
+  font-weight: 650;
+  color: var(--text-muted);
+}
+
+/* ---------- Ergonomics & Technique 2-Column Grid ---------- */
+.ergonomics-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.panel-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.panel-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 750;
+  letter-spacing: -0.01em;
+}
+
+.panel-subtitle {
+  margin: 2px 0 0;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.mini-tabs {
+  display: inline-flex;
+  background: #0d111a;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  padding: 3px;
+  gap: 3px;
+}
+
+.mini-tab {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 6px 11px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.mini-tab.active-good {
+  background: var(--good-bg);
+  color: var(--good);
+  box-shadow: inset 0 0 0 1px rgba(52, 211, 153, 0.35);
+}
+
+.mini-tab.active-bad {
+  background: var(--bad-bg);
+  color: var(--bad);
+  box-shadow: inset 0 0 0 1px rgba(251, 113, 133, 0.35);
+}
+
+.mini-tab.active-rh {
+  background: var(--rh-bg);
+  color: #bae6fd;
+}
+
+.mini-tab.active-lh {
+  background: var(--lh-bg);
+  color: #fde68a;
+}
+
+.posture-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+/* Telemetry 2x2 Grid */
+.telemetry-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.telemetry-box {
+  background: #0f1420;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.telemetry-label {
+  font-size: 0.69rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-dim);
+}
+
+.telemetry-value {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.3;
+}
+
+.telemetry-sub {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+/* Technique Cues & Mistakes */
+.cue-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cue-item {
+  background: #0f1420;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--good);
+  border-radius: 11px;
+  padding: 11px 13px;
+}
+
+.cue-item-title {
+  font-size: 0.82rem;
+  font-weight: 750;
+  color: var(--good);
+  margin-bottom: 4px;
+}
+
+.cue-item-text {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.48;
+  color: #cbd5e1;
+}
+
+.mistakes-box {
+  background: rgba(251, 113, 133, 0.07);
+  border: 1px solid rgba(251, 113, 133, 0.25);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+.mistakes-title {
+  font-size: 0.78rem;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--bad);
+  margin: 0 0 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mistakes-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mistakes-list li {
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: #fecdd3;
+}
+
+.finger-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.finger-legend span {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 4px 8px;
+}
+
+.finger-legend strong {
+  color: var(--text);
+}
+
+/* Footer / Keyboard Shortcuts Hint */
+.app-footer {
+  text-align: center;
+  font-size: 0.76rem;
+  color: var(--text-dim);
+  padding: 4px 0 8px;
+}
+
+.kbd {
+  display: inline-block;
+  padding: 2px 6px;
+  border-radius: 5px;
+  border: 1px solid var(--border-strong);
+  background: #141a26;
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  margin: 0 2px;
+}
+
+/* ============================================================================
+   Responsive Breakpoints — iPad & iPhone Optimization
+   ============================================================================ */
+
+@media (max-width: 960px) {
+  .ergonomics-grid {
+    grid-template-columns: 1fr;
+  }
+  .controls-top {
+    grid-template-columns: 1fr auto;
+  }
+  .controls-top .hand-field {
+    grid-column: 1 / -1;
+  }
+  .controls-top .hand-field .segmented {
+    width: 100%;
+  }
+  .voicing-pills {
+    grid-template-columns: repeat(5, minmax(118px, 1fr));
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .voicing-pills::-webkit-scrollbar { display: none; }
+}
+
+@media (max-width: 600px) {
+  .app-shell {
+    padding: 12px 12px 20px;
+    gap: 12px;
+  }
+
+  .brand h1 {
+    font-size: 1.08rem;
+  }
+  .brand p {
+    font-size: 0.74rem;
+  }
+
+  .controls-card,
+  .voicing-nav-card,
+  .stage-card,
+  .panel-card {
+    padding: 12px;
+    border-radius: 15px;
+  }
+
+  .controls-top {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .picker-toggle-btn {
+    width: 100%;
+    height: 40px;
+  }
+
+  .segmented {
+    width: 100%;
+  }
+
+  .seg-btn {
+    padding: 0 8px;
+    font-size: 0.8rem;
+  }
+
+  /* Compact 5-button jump strip on iPhone so ALL 5 voicings are visible at once without scrolling */
+  .voicing-pills {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
+    overflow-x: visible;
+  }
+
+  .voicing-pill {
+    padding: 8px 3px;
+    align-items: center;
+    text-align: center;
+  }
+
+  .voicing-pill-head {
+    flex-direction: column;
+    gap: 4px;
+    width: 100%;
+  }
+
+  .voicing-pill-name {
+    font-size: 0.68rem;
+    width: 100%;
+    text-align: center;
+  }
+
+  .voicing-name-full {
+    display: none;
+  }
+
+  .voicing-name-short {
+    display: block;
+  }
+
+  .voicing-pill-tag {
+    display: none;
+  }
+
+  .chord-symbol {
+    font-size: 1.42rem;
+  }
+
+  .stage-actions {
+    width: 100%;
+  }
+
+  .play-btn {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+
+  .secondary-btn {
+    flex: 1 1 auto;
+    justify-content: center;
+    padding: 0 10px;
+    font-size: 0.78rem;
+  }
+
+  .telemetry-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .app-footer .desktop-only {
+    display: none;
+  }
+}

@@ -1,0 +1,4039 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Piano Chords" />
+  <meta name="theme-color" content="#0b0e14" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <title>Piano Chord Studio — Voicings, Fingering &amp; Wrist Technique</title>
+  <style>
+/* ============================================================================
+   Piano Chord Studio — Responsive Conservatory Atelier Styles
+   Designed for iPhone, iPad, and Mac
+   ============================================================================ */
+
+:root {
+  --bg: #0b0e14;
+  --bg-elevated: #121722;
+  --bg-card: #161c2a;
+  --bg-card-alt: #1b2234;
+  --border: rgba(148, 163, 184, 0.16);
+  --border-strong: rgba(148, 163, 184, 0.30);
+  --text: #f8fafc;
+  --text-muted: #94a3b8;
+  --text-dim: #64748b;
+
+  --rh: #38bdf8;
+  --rh-bg: rgba(56, 189, 248, 0.14);
+  --rh-border: rgba(56, 189, 248, 0.42);
+
+  --lh: #f59e0b;
+  --lh-bg: rgba(245, 158, 11, 0.14);
+  --lh-border: rgba(245, 158, 11, 0.42);
+
+  --good: #34d399;
+  --good-bg: rgba(52, 211, 153, 0.13);
+  --bad: #fb7185;
+  --bad-bg: rgba(251, 113, 133, 0.13);
+
+  --radius-lg: 18px;
+  --radius-md: 12px;
+  --radius-sm: 9px;
+  --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background:
+    radial-gradient(900px 420px at 12% -8%, rgba(56, 189, 248, 0.11), transparent 60%),
+    radial-gradient(800px 420px at 88% -8%, rgba(245, 158, 11, 0.09), transparent 60%),
+    var(--bg);
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: calc(28px + env(safe-area-inset-bottom));
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+button, input {
+  font-family: inherit;
+  touch-action: manipulation;
+}
+
+.app-shell {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 16px 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ---------- Header ---------- */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #1e293b, #0f172a);
+  border: 1px solid var(--border-strong);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  flex-shrink: 0;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.brand p {
+  margin: 2px 0 0;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.header-legend {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.legend-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 650;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.legend-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.legend-dot.lh { background: var(--lh); box-shadow: 0 0 8px var(--lh); }
+.legend-dot.rh { background: var(--rh); box-shadow: 0 0 8px var(--rh); }
+
+/* ---------- Control Bar (Chord Input + Hand Selector) ---------- */
+.controls-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 14px 16px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.controls-top {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.25fr) auto auto;
+  gap: 12px;
+  align-items: end;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.chord-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.chord-input {
+  width: 100%;
+  height: 46px;
+  padding: 0 92px 0 14px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border-strong);
+  background: #0d111a;
+  color: var(--text);
+  font-size: 16px; /* Prevents iOS Safari zoom on focus */
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  outline: none;
+  transition: border-color 0.18s, box-shadow 0.18s;
+}
+
+.chord-input:focus {
+  border-color: var(--rh);
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+}
+
+.chord-input.is-invalid {
+  border-color: var(--bad);
+  box-shadow: 0 0 0 3px rgba(251, 113, 133, 0.18);
+}
+
+.chord-input-badge {
+  position: absolute;
+  right: 10px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 8px;
+  background: rgba(52, 211, 153, 0.14);
+  color: var(--good);
+  pointer-events: none;
+  max-width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chord-input-badge.error {
+  background: var(--bad-bg);
+  color: var(--bad);
+}
+
+/* Hand Segmented Control */
+.segmented {
+  display: inline-grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  background: #0d111a;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 4px;
+  gap: 4px;
+  height: 46px;
+}
+
+.seg-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 0 14px;
+  border-radius: 9px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all 0.16s ease;
+  white-space: nowrap;
+}
+
+.seg-btn:hover {
+  color: var(--text);
+}
+
+.seg-btn.active[data-hand="left"] {
+  background: var(--lh-bg);
+  color: #fde68a;
+  box-shadow: inset 0 0 0 1px var(--lh-border);
+}
+
+.seg-btn.active[data-hand="right"] {
+  background: var(--rh-bg);
+  color: #bae6fd;
+  box-shadow: inset 0 0 0 1px var(--rh-border);
+}
+
+.seg-btn.active[data-hand="both"] {
+  background: linear-gradient(90deg, rgba(245, 158, 11, 0.22), rgba(56, 189, 248, 0.22));
+  color: #ffffff;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+}
+
+.picker-toggle-btn {
+  height: 46px;
+  padding: 0 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card-alt);
+  color: var(--text);
+  font-size: 0.84rem;
+  font-weight: 650;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.picker-toggle-btn:hover,
+.picker-toggle-btn.active {
+  border-color: var(--rh);
+  background: rgba(56, 189, 248, 0.12);
+}
+
+/* Quick Popular Chords Row */
+.quick-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.quick-row::-webkit-scrollbar { display: none; }
+
+.quick-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  flex-shrink: 0;
+  margin-right: 4px;
+}
+
+.chip-btn {
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 650;
+  padding: 6px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.15s ease;
+}
+
+.chip-btn:hover {
+  color: var(--text);
+  border-color: var(--border-strong);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.chip-btn.active {
+  color: #ffffff;
+  border-color: var(--rh);
+  background: var(--rh-bg);
+}
+
+/* Collapsible Touch-Friendly Root + Quality Builder */
+.chord-picker-drawer {
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.chord-picker-drawer.open {
+  display: flex;
+}
+
+.picker-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.picker-row-title {
+  width: 58px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  flex-shrink: 0;
+}
+
+.picker-btn {
+  min-width: 40px;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: #0e131d;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.picker-btn:hover {
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+
+.picker-btn.active {
+  background: var(--rh-bg);
+  border-color: var(--rh);
+  color: #e0f2fe;
+}
+
+/* ---------- 5-Voicing Jump Bar ---------- */
+.voicing-nav-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.voicing-nav-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.voicing-nav-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--text-muted);
+}
+
+.voicing-step-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.step-btn {
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 9px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card-alt);
+  color: var(--text);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.14s ease;
+}
+
+.step-btn:hover {
+  border-color: var(--rh);
+  background: rgba(56, 189, 248, 0.12);
+}
+
+.voicing-pills {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.voicing-pill {
+  text-align: left;
+  padding: 10px 11px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border);
+  background: #0e131e;
+  color: var(--text-muted);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  transition: all 0.16s ease;
+  position: relative;
+}
+
+.voicing-pill:hover {
+  border-color: var(--border-strong);
+  color: var(--text);
+  background: #141b29;
+}
+
+.voicing-pill.active {
+  background: linear-gradient(160deg, rgba(56, 189, 248, 0.16), rgba(14, 19, 30, 0.95));
+  border-color: var(--rh);
+  color: var(--text);
+  box-shadow: 0 6px 18px rgba(14, 165, 233, 0.16);
+}
+
+.voicing-pill.active.hand-left {
+  background: linear-gradient(160deg, rgba(245, 158, 11, 0.18), rgba(14, 19, 30, 0.95));
+  border-color: var(--lh);
+  box-shadow: 0 6px 18px rgba(245, 158, 11, 0.16);
+}
+
+.voicing-pill-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.voicing-num {
+  width: 21px;
+  height: 21px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text);
+  font-size: 0.75rem;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.voicing-pill.active .voicing-num {
+  background: var(--rh);
+  color: #082f49;
+}
+
+.voicing-pill.active.hand-left .voicing-num {
+  background: var(--lh);
+  color: #451a03;
+}
+
+.voicing-pill-name {
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: inherit;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.voicing-name-short {
+  display: none;
+}
+
+.voicing-pill-tag {
+  font-size: 0.71rem;
+  color: var(--text-dim);
+  padding-left: 27px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.voicing-pill.active .voicing-pill-tag {
+  color: var(--text-muted);
+}
+
+/* ---------- Piano Keyboard Stage Card ---------- */
+.stage-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.stage-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.chord-headline {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.chord-title-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.chord-symbol {
+  font-size: 1.7rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+}
+
+.voicing-badge {
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+}
+
+.style-badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.voicing-desc {
+  margin: 2px 0 0;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+  max-width: 680px;
+}
+
+.stage-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.play-btn {
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 11px;
+  border: none;
+  background: linear-gradient(135deg, #38bdf8, #0284c7);
+  color: #ffffff;
+  font-size: 0.86rem;
+  font-weight: 750;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  box-shadow: 0 6px 18px rgba(2, 132, 199, 0.35);
+  transition: transform 0.12s ease, filter 0.15s ease;
+}
+
+.play-btn:hover { filter: brightness(1.08); }
+.play-btn:active { transform: scale(0.97); }
+
+.secondary-btn {
+  height: 40px;
+  padding: 0 13px;
+  border-radius: 11px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card-alt);
+  color: var(--text);
+  font-size: 0.82rem;
+  font-weight: 650;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.14s ease;
+}
+
+.secondary-btn:hover {
+  border-color: var(--rh);
+  background: rgba(56, 189, 248, 0.1);
+}
+
+.secondary-btn.active {
+  border-color: var(--rh);
+  background: var(--rh-bg);
+  color: #e0f2fe;
+}
+
+/* Piano SVG Container */
+.piano-viewport {
+  width: 100%;
+  background: linear-gradient(180deg, #0c1018 0%, #0f1522 100%);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 10px 8px 4px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.piano-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.piano-key {
+  transition: filter 0.12s ease;
+}
+.piano-key:hover {
+  filter: brightness(1.07);
+}
+.piano-key.is-pulsing {
+  filter: brightness(1.38) drop-shadow(0 0 8px rgba(255, 255, 255, 0.5));
+}
+
+/* Finger-by-Finger Breakdown Strip */
+.finger-breakdown {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: stretch;
+}
+
+.hand-notes-group {
+  flex: 1 1 280px;
+  background: #0f1420;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hand-notes-group.lh { border-left: 3px solid var(--lh); }
+.hand-notes-group.rh { border-left: 3px solid var(--rh); }
+
+.hand-notes-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  font-size: 0.76rem;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.hand-notes-header.lh { color: #fcd34d; }
+.hand-notes-header.rh { color: #7dd3fc; }
+
+.fingering-sequence {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-weight: 650;
+}
+
+.note-pills-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.note-finger-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 10px 5px 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.note-finger-pill:hover {
+  border-color: var(--border-strong);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.finger-circle {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.finger-circle.lh { background: #b45309; border: 1.5px solid #fde68a; }
+.finger-circle.rh { background: #0369a1; border: 1.5px solid #bae6fd; }
+
+.note-pill-text {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.note-pill-deg {
+  font-size: 0.72rem;
+  font-weight: 650;
+  color: var(--text-muted);
+}
+
+/* ---------- Ergonomics & Technique 2-Column Grid ---------- */
+.ergonomics-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.panel-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.panel-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 750;
+  letter-spacing: -0.01em;
+}
+
+.panel-subtitle {
+  margin: 2px 0 0;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.mini-tabs {
+  display: inline-flex;
+  background: #0d111a;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  padding: 3px;
+  gap: 3px;
+}
+
+.mini-tab {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 6px 11px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.mini-tab.active-good {
+  background: var(--good-bg);
+  color: var(--good);
+  box-shadow: inset 0 0 0 1px rgba(52, 211, 153, 0.35);
+}
+
+.mini-tab.active-bad {
+  background: var(--bad-bg);
+  color: var(--bad);
+  box-shadow: inset 0 0 0 1px rgba(251, 113, 133, 0.35);
+}
+
+.mini-tab.active-rh {
+  background: var(--rh-bg);
+  color: #bae6fd;
+}
+
+.mini-tab.active-lh {
+  background: var(--lh-bg);
+  color: #fde68a;
+}
+
+.posture-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+/* Telemetry 2x2 Grid */
+.telemetry-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.telemetry-box {
+  background: #0f1420;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.telemetry-label {
+  font-size: 0.69rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-dim);
+}
+
+.telemetry-value {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.3;
+}
+
+.telemetry-sub {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+/* Technique Cues & Mistakes */
+.cue-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cue-item {
+  background: #0f1420;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--good);
+  border-radius: 11px;
+  padding: 11px 13px;
+}
+
+.cue-item-title {
+  font-size: 0.82rem;
+  font-weight: 750;
+  color: var(--good);
+  margin-bottom: 4px;
+}
+
+.cue-item-text {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.48;
+  color: #cbd5e1;
+}
+
+.mistakes-box {
+  background: rgba(251, 113, 133, 0.07);
+  border: 1px solid rgba(251, 113, 133, 0.25);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+.mistakes-title {
+  font-size: 0.78rem;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--bad);
+  margin: 0 0 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mistakes-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mistakes-list li {
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: #fecdd3;
+}
+
+.finger-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.finger-legend span {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 4px 8px;
+}
+
+.finger-legend strong {
+  color: var(--text);
+}
+
+/* Footer / Keyboard Shortcuts Hint */
+.app-footer {
+  text-align: center;
+  font-size: 0.76rem;
+  color: var(--text-dim);
+  padding: 4px 0 8px;
+}
+
+.kbd {
+  display: inline-block;
+  padding: 2px 6px;
+  border-radius: 5px;
+  border: 1px solid var(--border-strong);
+  background: #141a26;
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  margin: 0 2px;
+}
+
+/* ============================================================================
+   Responsive Breakpoints — iPad & iPhone Optimization
+   ============================================================================ */
+
+@media (max-width: 960px) {
+  .ergonomics-grid {
+    grid-template-columns: 1fr;
+  }
+  .controls-top {
+    grid-template-columns: 1fr auto;
+  }
+  .controls-top .hand-field {
+    grid-column: 1 / -1;
+  }
+  .controls-top .hand-field .segmented {
+    width: 100%;
+  }
+  .voicing-pills {
+    grid-template-columns: repeat(5, minmax(118px, 1fr));
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .voicing-pills::-webkit-scrollbar { display: none; }
+}
+
+@media (max-width: 600px) {
+  .app-shell {
+    padding: 12px 12px 20px;
+    gap: 12px;
+  }
+
+  .brand h1 {
+    font-size: 1.08rem;
+  }
+  .brand p {
+    font-size: 0.74rem;
+  }
+
+  .controls-card,
+  .voicing-nav-card,
+  .stage-card,
+  .panel-card {
+    padding: 12px;
+    border-radius: 15px;
+  }
+
+  .controls-top {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .picker-toggle-btn {
+    width: 100%;
+    height: 40px;
+  }
+
+  .segmented {
+    width: 100%;
+  }
+
+  .seg-btn {
+    padding: 0 8px;
+    font-size: 0.8rem;
+  }
+
+  /* Compact 5-button jump strip on iPhone so ALL 5 voicings are visible at once without scrolling */
+  .voicing-pills {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
+    overflow-x: visible;
+  }
+
+  .voicing-pill {
+    padding: 8px 3px;
+    align-items: center;
+    text-align: center;
+  }
+
+  .voicing-pill-head {
+    flex-direction: column;
+    gap: 4px;
+    width: 100%;
+  }
+
+  .voicing-pill-name {
+    font-size: 0.68rem;
+    width: 100%;
+    text-align: center;
+  }
+
+  .voicing-name-full {
+    display: none;
+  }
+
+  .voicing-name-short {
+    display: block;
+  }
+
+  .voicing-pill-tag {
+    display: none;
+  }
+
+  .chord-symbol {
+    font-size: 1.42rem;
+  }
+
+  .stage-actions {
+    width: 100%;
+  }
+
+  .play-btn {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+
+  .secondary-btn {
+    flex: 1 1 auto;
+    justify-content: center;
+    padding: 0 10px;
+    font-size: 0.78rem;
+  }
+
+  .telemetry-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .app-footer .desktop-only {
+    display: none;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <main class="app-shell">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <rect x="2" y="4" width="20" height="16" rx="3" stroke="#e2e8f0" stroke-width="1.6"/>
+            <line x1="7" y1="4" x2="7" y2="20" stroke="#64748b" stroke-width="1.2"/>
+            <line x1="12" y1="4" x2="12" y2="20" stroke="#64748b" stroke-width="1.2"/>
+            <line x1="17" y1="4" x2="17" y2="20" stroke="#64748b" stroke-width="1.2"/>
+            <rect x="5.4" y="4" width="3.2" height="9" rx="1" fill="#38bdf8"/>
+            <rect x="10.4" y="4" width="3.2" height="9" rx="1" fill="#f59e0b"/>
+            <rect x="15.4" y="4" width="3.2" height="9" rx="1" fill="#e2e8f0"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Piano Chord Studio</h1>
+          <p>Voicings, anatomical fingering &amp; wrist ergonomics</p>
+        </div>
+      </div>
+
+      <div class="header-legend">
+        <span class="legend-pill"><span class="legend-dot lh"></span>Left Hand</span>
+        <span class="legend-pill"><span class="legend-dot rh"></span>Right Hand</span>
+      </div>
+    </header>
+
+    <!-- Chord Input & Hand Controls -->
+    <section class="controls-card" aria-label="Chord and hand selector">
+      <div class="controls-top">
+        <div class="field-group">
+          <label class="field-label" for="chordInput">
+            <span>Chord Name</span>
+            <span>e.g. Cmaj7, Dm7, Bb, F#m9, C/E</span>
+          </label>
+          <div class="chord-input-wrap">
+            <input
+              id="chordInput"
+              class="chord-input"
+              type="text"
+              autocomplete="off"
+              autocorrect="off"
+              autocapitalize="off"
+              spellcheck="false"
+              placeholder="Type a chord (e.g. Cmaj7)..."
+            />
+            <span id="chordStatus" class="chord-input-badge">C Major 7th</span>
+          </div>
+        </div>
+
+        <div class="field-group hand-field">
+          <span class="field-label">Hand Selection</span>
+          <div class="segmented" role="group" aria-label="Select hand">
+            <button type="button" class="seg-btn" data-hand="left">Left</button>
+            <button type="button" class="seg-btn active" data-hand="right">Right</button>
+            <button type="button" class="seg-btn" data-hand="both">Both Hands</button>
+          </div>
+        </div>
+
+        <button type="button" id="pickerToggle" class="picker-toggle-btn">
+          <span>🎹</span> Chord Builder
+        </button>
+      </div>
+
+      <div id="quickChordsRow" class="quick-row" aria-label="Popular chords"></div>
+
+      <div id="pickerDrawer" class="chord-picker-drawer" aria-label="Tap chord builder">
+        <div id="rootPickerRow" class="picker-row"></div>
+        <div id="qualityPickerRow" class="picker-row"></div>
+      </div>
+    </section>
+
+    <!-- 5 Most Common Voicings Navigator -->
+    <section class="voicing-nav-card" aria-label="5 most common voicings">
+      <div class="voicing-nav-top">
+        <div class="voicing-nav-title">
+          <span>5 Most Common Voicings</span>
+          <span id="voicingCounter" style="color:#f8fafc;">Voicing 1 of 5</span>
+        </div>
+        <div class="voicing-step-controls">
+          <button type="button" id="prevVoicingBtn" class="step-btn" aria-label="Previous voicing">← Prev</button>
+          <button type="button" id="nextVoicingBtn" class="step-btn" aria-label="Next voicing">Next →</button>
+        </div>
+      </div>
+      <div id="voicingPills" class="voicing-pills"></div>
+    </section>
+
+    <!-- Interactive Piano Keyboard + Hand Overlay Stage -->
+    <section class="stage-card" aria-label="Interactive piano visualization">
+      <div class="stage-header">
+        <div class="chord-headline">
+          <div class="chord-title-row">
+            <span id="chordSymbol" class="chord-symbol">Cmaj7</span>
+            <span id="voicingBadge" class="voicing-badge">#1 · Root Position</span>
+            <span id="styleBadge" class="style-badge">Fundamental Harmony</span>
+          </div>
+          <p id="voicingDesc" class="voicing-desc"></p>
+        </div>
+
+        <div class="stage-actions">
+          <button type="button" id="playChordBtn" class="play-btn">▶ Play Chord</button>
+          <button type="button" id="arpeggiateBtn" class="secondary-btn">♫ Arpeggiate</button>
+          <button type="button" id="toggleHandsBtn" class="secondary-btn active">✋ Hands: On</button>
+          <button type="button" id="toggleZoomBtn" class="secondary-btn">🔍 View: Auto</button>
+        </div>
+      </div>
+
+      <div id="pianoViewport" class="piano-viewport">
+        <div style="padding:20px 14px; text-align:center; color:#fcd34d; font-size:0.86rem; line-height:1.5;">
+          <strong>Interactive piano did not load — JavaScript is blocked by this viewer.</strong><br/>
+          <span style="color:#cbd5e1;">iPhone's built-in <strong>Files (Quick Look)</strong> preview disables JavaScript on local HTML files. Open this app in <strong>Safari</strong> (via a local Wi-Fi link, Netlify Drop / GitHub Pages, or an HTML viewer app) to see the live piano keyboard, hand overlays, wrist diagrams, and audio.</span>
+        </div>
+      </div>
+
+      <div id="fingerBreakdown" class="finger-breakdown"></div>
+    </section>
+
+    <!-- Wrist Positioning & Technique Guidance -->
+    <section class="ergonomics-grid" aria-label="Wrist positioning and piano technique">
+      <!-- Side-Profile Wrist & Knuckle Arch Diagram -->
+      <article class="panel-card">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">Wrist &amp; Knuckle Posture</h2>
+            <p class="panel-subtitle">Side-profile biomechanics adapted to this voicing</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <div id="postureHandTabs" class="mini-tabs" style="display:none;"></div>
+            <div id="postureCompareTabs" class="mini-tabs" role="group" aria-label="Compare posture">
+              <button type="button" class="mini-tab active-good" data-compare="proper">✓ Proper Form</button>
+              <button type="button" class="mini-tab" data-compare="mistake">✕ Common Mistake</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="postureDiagram"></div>
+
+        <div id="telemetryGrid" class="telemetry-grid"></div>
+      </article>
+
+      <!-- Technique Coaching & Mistakes to Avoid -->
+      <article class="panel-card">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">Technique Coaching</h2>
+            <p id="techniqueHandLabel" class="panel-subtitle">Right Hand Ergonomics &amp; Forearm Mechanics</p>
+          </div>
+        </div>
+
+        <div id="cueList" class="cue-list"></div>
+
+        <div class="mistakes-box">
+          <h3 class="mistakes-title">⚠ Watch Out For</h3>
+          <ul id="mistakesList" class="mistakes-list"></ul>
+        </div>
+
+        <div class="finger-legend" aria-label="Piano finger numbering legend">
+          <span><strong>1</strong> Thumb</span>
+          <span><strong>2</strong> Index</span>
+          <span><strong>3</strong> Middle</span>
+          <span><strong>4</strong> Ring</span>
+          <span><strong>5</strong> Pinky</span>
+        </div>
+      </article>
+    </section>
+
+    <footer class="app-footer">
+      Tap any piano key or note pill to hear it individually.
+      <span class="desktop-only">
+        Shortcuts: <span class="kbd">1</span>–<span class="kbd">5</span> Voicings ·
+        <span class="kbd">←</span><span class="kbd">→</span> Step ·
+        <span class="kbd">Space</span> Play
+      </span>
+    </footer>
+  </main>
+
+  <script>
+(function() {
+'use strict';
+
+// ============================================================================
+// Piano Chord Theory, 5-Voicing Generator, Fingering & Biomechanics Engine
+// ============================================================================
+
+const NOTE_TO_SEMITONE = {
+  C: 0, 'B#': 0,
+  'C#': 1, Db: 1,
+  D: 2,
+  'D#': 3, Eb: 3,
+  E: 4, Fb: 4,
+  F: 5, 'E#': 5,
+  'F#': 6, Gb: 6,
+  G: 7,
+  'G#': 8, Ab: 8,
+  A: 9,
+  'A#': 10, Bb: 10,
+  B: 11, Cb: 11,
+};
+
+const SHARP_NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+const FLAT_NAMES  = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B'];
+const FLAT_ROOTS  = new Set(['F', 'Bb', 'Eb', 'Ab', 'Db', 'Gb', 'Cb']);
+
+const BLACK_SEMITONES = new Set([1, 3, 6, 8, 10]);
+
+function isBlackKey(midi) {
+  return BLACK_SEMITONES.has(((midi % 12) + 12) % 12);
+}
+
+function midiToNoteName(midi, preferFlats = false) {
+  const pc = ((midi % 12) + 12) % 12;
+  const octave = Math.floor(midi / 12) - 1;
+  const name = preferFlats ? FLAT_NAMES[pc] : SHARP_NAMES[pc];
+  return `${name}${octave}`;
+}
+
+function midiToPitchClass(midi, preferFlats = false) {
+  const pc = ((midi % 12) + 12) % 12;
+  return preferFlats ? FLAT_NAMES[pc] : SHARP_NAMES[pc];
+}
+
+function formatPitchPretty(name) {
+  return name.replace(/#/g, '♯').replace(/b/g, '♭');
+}
+
+// Interval degree labels by semitone distance from root
+const INTERVAL_NAMES = {
+  0: 'R',
+  1: '♭9',
+  2: '9',
+  3: '♭3',
+  4: '3',
+  5: '11',
+  6: '♭5',
+  7: '5',
+  8: '♯5',
+  9: '6',
+  10: '♭7',
+  11: '7',
+};
+
+const SPAN_NAMES = {
+  0: 'Unison',
+  1: 'Minor 2nd',
+  2: 'Major 2nd',
+  3: 'Minor 3rd',
+  4: 'Major 3rd',
+  5: 'Perfect 4th',
+  6: 'Tritone',
+  7: 'Perfect 5th',
+  8: 'Minor 6th',
+  9: 'Major 6th',
+  10: 'Minor 7th',
+  11: 'Major 7th',
+  12: 'Octave',
+  13: 'Minor 9th',
+  14: 'Major 9th',
+  15: 'Minor 10th',
+  16: 'Major 10th',
+  17: '11th',
+  18: 'Aug 11th',
+  19: '12th',
+};
+
+function getSpanName(semitones) {
+  return SPAN_NAMES[semitones] || `${semitones} semitones`;
+}
+
+// Chord quality catalog
+const CHORD_QUALITIES = [
+  { id: 'maj',    symbol: '',       name: 'Major',            category: 'triad',    intervals: [0, 4, 7],             degrees: ['R', '3', '5'] },
+  { id: 'min',    symbol: 'm',      name: 'Minor',            category: 'triad',    intervals: [0, 3, 7],             degrees: ['R', '♭3', '5'] },
+  { id: '7',      symbol: '7',      name: 'Dominant 7th',     category: 'seventh',  intervals: [0, 4, 7, 10],         degrees: ['R', '3', '5', '♭7'] },
+  { id: 'maj7',   symbol: 'maj7',   name: 'Major 7th',        category: 'seventh',  intervals: [0, 4, 7, 11],         degrees: ['R', '3', '5', '7'] },
+  { id: 'm7',     symbol: 'm7',     name: 'Minor 7th',        category: 'seventh',  intervals: [0, 3, 7, 10],         degrees: ['R', '♭3', '5', '♭7'] },
+  { id: 'dim',    symbol: 'dim',    name: 'Diminished',       category: 'triad',    intervals: [0, 3, 6],             degrees: ['R', '♭3', '♭5'] },
+  { id: 'dim7',   symbol: 'dim7',   name: 'Diminished 7th',   category: 'seventh',  intervals: [0, 3, 6, 9],          degrees: ['R', '♭3', '♭5', '𝄫7'] },
+  { id: 'm7b5',   symbol: 'm7b5',   name: 'Half-Diminished',  category: 'seventh',  intervals: [0, 3, 6, 10],         degrees: ['R', '♭3', '♭5', '♭7'] },
+  { id: 'aug',    symbol: 'aug',    name: 'Augmented',        category: 'triad',    intervals: [0, 4, 8],             degrees: ['R', '3', '♯5'] },
+  { id: 'sus2',   symbol: 'sus2',   name: 'Suspended 2nd',    category: 'triad',    intervals: [0, 2, 7],             degrees: ['R', '2', '5'] },
+  { id: 'sus4',   symbol: 'sus4',   name: 'Suspended 4th',    category: 'triad',    intervals: [0, 5, 7],             degrees: ['R', '4', '5'] },
+  { id: '6',      symbol: '6',      name: 'Major 6th',        category: 'seventh',  intervals: [0, 4, 7, 9],          degrees: ['R', '3', '5', '6'] },
+  { id: 'm6',     symbol: 'm6',     name: 'Minor 6th',        category: 'seventh',  intervals: [0, 3, 7, 9],          degrees: ['R', '♭3', '5', '6'] },
+  { id: 'mMaj7',  symbol: 'mMaj7',  name: 'Minor Major 7th',  category: 'seventh',  intervals: [0, 3, 7, 11],         degrees: ['R', '♭3', '5', '7'] },
+  { id: 'add9',   symbol: 'add9',   name: 'Add 9',            category: 'add9',     intervals: [0, 4, 7, 14],         degrees: ['R', '3', '5', '9'] },
+  { id: 'madd9',  symbol: 'madd9',  name: 'Minor Add 9',      category: 'add9',     intervals: [0, 3, 7, 14],         degrees: ['R', '♭3', '5', '9'] },
+  { id: '9',      symbol: '9',      name: 'Dominant 9th',     category: 'extended', intervals: [0, 4, 7, 10, 14],     degrees: ['R', '3', '5', '♭7', '9'] },
+  { id: 'maj9',   symbol: 'maj9',   name: 'Major 9th',        category: 'extended', intervals: [0, 4, 7, 11, 14],     degrees: ['R', '3', '5', '7', '9'] },
+  { id: 'm9',     symbol: 'm9',     name: 'Minor 9th',        category: 'extended', intervals: [0, 3, 7, 10, 14],     degrees: ['R', '♭3', '5', '♭7', '9'] },
+  { id: '7sus4',  symbol: '7sus4',  name: 'Dominant 7 sus4',  category: 'seventh',  intervals: [0, 5, 7, 10],         degrees: ['R', '4', '5', '♭7'] },
+  { id: '13',     symbol: '13',     name: 'Dominant 13th',    category: 'extended13', intervals: [0, 4, 7, 10, 14, 21], degrees: ['R', '3', '5', '♭7', '9', '13'] },
+  { id: '7b9',    symbol: '7b9',    name: 'Dominant 7♭9',     category: 'extended', intervals: [0, 4, 7, 10, 13],     degrees: ['R', '3', '5', '♭7', '♭9'] },
+  { id: '7#9',    symbol: '7#9',    name: 'Dominant 7♯9',     category: 'extended', intervals: [0, 4, 7, 10, 15],     degrees: ['R', '3', '5', '♭7', '♯9'] },
+];
+
+const QUALITY_MAP = new Map(CHORD_QUALITIES.map(q => [q.id, q]));
+
+const QUALITY_ALIASES = {
+  '': 'maj',
+  'maj': 'maj',
+  'major': 'maj',
+  'M': 'maj',
+  'm': 'min',
+  'min': 'min',
+  'minor': 'min',
+  '-': 'min',
+  '7': '7',
+  'dom7': '7',
+  'maj7': 'maj7',
+  'M7': 'maj7',
+  'Δ': 'maj7',
+  'Δ7': 'maj7',
+  'ma7': 'maj7',
+  'm7': 'm7',
+  'min7': 'm7',
+  '-7': 'm7',
+  'dim': 'dim',
+  '°': 'dim',
+  'o': 'dim',
+  'dim7': 'dim7',
+  '°7': 'dim7',
+  'o7': 'dim7',
+  'm7b5': 'm7b5',
+  'min7b5': 'm7b5',
+  '-7b5': 'm7b5',
+  'ø': 'm7b5',
+  'ø7': 'm7b5',
+  'aug': 'aug',
+  '+': 'aug',
+  'sus2': 'sus2',
+  '2': 'sus2',
+  'sus4': 'sus4',
+  'sus': 'sus4',
+  '4': 'sus4',
+  '6': '6',
+  'maj6': '6',
+  'm6': 'm6',
+  'min6': 'm6',
+  '-6': 'm6',
+  'mMaj7': 'mMaj7',
+  'mM7': 'mMaj7',
+  'minMaj7': 'mMaj7',
+  '-Δ7': 'mMaj7',
+  'add9': 'add9',
+  'add2': 'add9',
+  'madd9': 'madd9',
+  'madd2': 'madd9',
+  '9': '9',
+  'dom9': '9',
+  'maj9': 'maj9',
+  'M9': 'maj9',
+  'Δ9': 'maj9',
+  'm9': 'm9',
+  'min9': 'm9',
+  '-9': 'm9',
+  '7sus4': '7sus4',
+  '7sus': '7sus4',
+  '9sus4': '7sus4',
+  '13': '13',
+  '7b9': '7b9',
+  '7#9': '7#9',
+};
+
+function parseChordInput(raw) {
+  if (!raw || typeof raw !== 'string') return null;
+  let str = raw.trim()
+    .replace(/♯/g, '#')
+    .replace(/♭/g, 'b')
+    .replace(/\s+/g, '');
+  if (!str) return null;
+
+  // Optional slash bass note
+  let slashBass = null;
+  const slashIdx = str.indexOf('/');
+  if (slashIdx > 0) {
+    const bassPart = str.slice(slashIdx + 1);
+    const bassMatch = bassPart.match(/^([A-Ga-g])([#b]?)$/);
+    if (!bassMatch) return null;
+    const bassName = bassMatch[1].toUpperCase() + bassMatch[2];
+    if (NOTE_TO_SEMITONE[bassName] === undefined) return null;
+    slashBass = { name: bassName, pc: NOTE_TO_SEMITONE[bassName] };
+    str = str.slice(0, slashIdx);
+  }
+
+  const match = str.match(/^([A-Ga-g])([#b]?)(.*)$/);
+  if (!match) return null;
+
+  const rootName = match[1].toUpperCase() + match[2];
+  const rootPc = NOTE_TO_SEMITONE[rootName];
+  if (rootPc === undefined) return null;
+
+  const qualStr = match[3];
+  let qualId = QUALITY_ALIASES[qualStr];
+  if (!qualId) {
+    // Try case-insensitive fallback for words like "Maj7", "Min9", "Dim"
+    const lower = qualStr.toLowerCase();
+    for (const [k, v] of Object.entries(QUALITY_ALIASES)) {
+      if (k.toLowerCase() === lower && k !== 'M' && k !== 'M7' && k !== 'M9') {
+        qualId = v;
+        break;
+      }
+    }
+  }
+  if (!qualId) return null;
+
+  const quality = QUALITY_MAP.get(qualId);
+  const preferFlats =
+    rootName.includes('b') ||
+    FLAT_ROOTS.has(rootName) ||
+    (['min', 'm7', 'm9', 'dim', 'dim7', 'm7b5', 'm6', '7b9'].includes(qualId) &&
+      ['C', 'D', 'G', 'F'].includes(rootName));
+
+  return {
+    rootName,
+    rootPc,
+    quality,
+    slashBass,
+    preferFlats,
+    displayName: `${formatPitchPretty(rootName)}${quality.symbol}${slashBass ? '/' + formatPitchPretty(slashBass.name) : ''}`,
+    fullName: `${formatPitchPretty(rootName)} ${quality.name}${slashBass ? ' over ' + formatPitchPretty(slashBass.name) : ''}`,
+  };
+}
+
+// Center a pitch array around a target MIDI center while preserving voicing order
+function fitRegister(intervals, rootPc, targetCenter, minMidi = 36, maxMidi = 84) {
+  let best = null;
+  let bestDist = Infinity;
+
+  for (let oct = 1; oct <= 6; oct++) {
+    const base = (oct + 1) * 12 + rootPc;
+    const notes = intervals.map(iv => base + iv);
+    const low = notes[0];
+    const high = notes[notes.length - 1];
+    if (low < minMidi || high > maxMidi) continue;
+    const mid = (low + high) / 2;
+    const dist = Math.abs(mid - targetCenter);
+    if (dist < bestDist) {
+      bestDist = dist;
+      best = notes;
+    }
+  }
+  if (!best) {
+    const base = 4 * 12 + rootPc;
+    best = intervals.map(iv => base + iv);
+  }
+  return best;
+}
+
+// Invert an array of semitone offsets k times
+function invertIntervals(intervals, times) {
+  const arr = [...intervals];
+  for (let i = 0; i < times; i++) {
+    const first = arr.shift();
+    arr.push(first + 12);
+  }
+  return arr;
+}
+
+// Determine interval degree label for a MIDI note relative to chord root & quality
+function getDegreeForMidi(midi, chord) {
+  const rel = ((midi - chord.rootPc) % 12 + 12) % 12;
+  for (let i = 0; i < chord.quality.intervals.length; i++) {
+    if (chord.quality.intervals[i] % 12 === rel) {
+      return chord.quality.degrees[i];
+    }
+  }
+  return INTERVAL_NAMES[rel] || '';
+}
+
+// ============================================================================
+// Pedagogically Accurate Piano Fingering Solver (Right Hand & Left Hand)
+// ============================================================================
+
+function assignFingering(notes, hand, voicingMeta = {}) {
+  const sorted = [...notes].sort((a, b) => a - b);
+  const n = sorted.length;
+  if (n === 0) return [];
+  if (n === 1) return [hand === 'right' ? 1 : 5];
+
+  const gaps = [];
+  for (let i = 0; i < n - 1; i++) gaps.push(sorted[i + 1] - sorted[i]);
+  const span = sorted[n - 1] - sorted[0];
+
+  if (hand === 'right') {
+    if (n === 2) {
+      if (span <= 2) return [1, 2];
+      if (span <= 4) return [1, 3];
+      if (span <= 7) return [1, 4];
+      return [1, 5];
+    }
+    if (n === 3) {
+      const [g1, g2] = gaps;
+      // Wide open 10th or rolled spread
+      if (span >= 13) return [1, 2, 5];
+      // Sus4 close (e.g. C-F-G: 5, 2)
+      if (g1 >= 5 && g2 <= 2) return [1, 4, 5];
+      // Sus2 close (e.g. C-D-G: 2, 5)
+      if (g1 <= 2 && g2 >= 5) return [1, 2, 5];
+      // 1st inversion triad (gap 3-4 then 5-6) or Shell R-3-7 (gap 3-4 then 6-7)
+      if (g2 >= 5 && g1 <= 4) return [1, 2, 5];
+      // 2nd inversion triad (gap 5 then 3-4)
+      if (g1 >= 5 && g2 >= 3) return [1, 3, 5];
+      // Root position close triad (3-4, 3-4)
+      return [1, 3, 5];
+    }
+    if (n === 4) {
+      const [g1, g2, g3] = gaps;
+      // Close top 2nd (e.g., 1st inv maj7 E-G-B-C, or C6 C-E-G-A)
+      if (g3 <= 2 && g1 >= 3 && g2 >= 3) return [1, 2, 4, 5];
+      // Close bottom 2nd (e.g., 3rd inv maj7 B-C-E-G or add9 C-D-E-G)
+      if (g1 <= 2 && g3 >= 3) return [1, 2, 3, 5];
+      // Close middle 2nd (e.g., 2nd inv maj7 G-B-C-E)
+      if (g2 <= 2) return [1, 2, 3, 5];
+      // Wide bottom gap (e.g., R-5-7-9 or 5-R-3-5)
+      if (g1 >= 5 && g2 <= 3 && g3 <= 3) return [1, 3, 4, 5];
+      // Standard close 7th / octave triad
+      return [1, 2, 3, 5];
+    }
+    if (n >= 5) {
+      return [1, 2, 3, 4, 5].slice(0, n);
+    }
+  } else {
+    // LEFT HAND (bottom = 5, top = 1; largest natural web is between 2 and 1 at the top)
+    if (n === 2) {
+      if (span <= 2) return [2, 1];
+      if (span <= 4) return [3, 1];
+      if (span <= 6) return [4, 1];
+      return [5, 1];
+    }
+    if (n === 3) {
+      const [g1, g2] = gaps;
+      // Wide open 10th or octave+5th (C-G-C or C-G-E)
+      if (span >= 12) return [5, 2, 1];
+      // 2nd inversion triad (G-C-E: 5, 3-4) or sus4 (5, 2): big gap at bottom -> 5-2-1
+      if (g1 >= 5 && g2 <= 4) return [5, 2, 1];
+      // Sus2 (C-D-G: 2, 5): small gap at bottom, big gap at top -> 5-4-1
+      if (g1 <= 2 && g2 >= 5) return [5, 4, 1];
+      // Root position (4, 3), 1st inversion (3, 5), Shell R-3-7 (4, 6-7) -> 5-3-1
+      return [5, 3, 1];
+    }
+    if (n === 4) {
+      const [g1, g2, g3] = gaps;
+      // Close bottom 2nd (e.g., 3rd inv maj7 B-C-E-G: 1, 4, 3) -> 5-4-2-1
+      if (g1 <= 2 && g2 >= 3) return [5, 4, 2, 1];
+      // Wide top gap (e.g., 1st inv or octave triad C-E-G-C) -> 5-3-2-1
+      if (g3 >= 4) return [5, 3, 2, 1];
+      // Close bottom cluster (add9 C-D-E-G: 2, 2, 3) -> 5-4-3-1
+      if (g1 <= 2 && g2 <= 2) return [5, 4, 3, 1];
+      // Standard close 7th -> 5-3-2-1
+      return [5, 3, 2, 1];
+    }
+    if (n >= 5) {
+      return [5, 4, 3, 2, 1].slice(0, n);
+    }
+  }
+  return sorted.map((_, i) => i + 1);
+}
+
+// ============================================================================
+// Biomechanical Wrist, Forearm & Posture Analyzer
+// ============================================================================
+
+function analyzeHandTechnique(notes, fingers, hand, voicingMeta = {}) {
+  const sorted = [...notes].sort((a, b) => a - b);
+  const n = sorted.length;
+  const span = n > 1 ? sorted[n - 1] - sorted[0] : 0;
+  const spanLabel = `${getSpanName(span)} (${span} st)`;
+
+  const blackFlags = sorted.map(isBlackKey);
+  const blackCount = blackFlags.filter(Boolean).length;
+  const whiteCount = n - blackCount;
+
+  // Check if short fingers (1 or 5) are on black keys
+  let thumbOnBlack = false;
+  let pinkyOnBlack = false;
+  let innerOnBlack = false;
+  sorted.forEach((midi, idx) => {
+    const f = fingers[idx];
+    const blk = isBlackKey(midi);
+    if (blk && f === 1) thumbOnBlack = true;
+    if (blk && f === 5) pinkyOnBlack = true;
+    if (blk && (f === 2 || f === 3 || f === 4)) innerOnBlack = true;
+  });
+
+  // Reach category
+  let reachCategory = 'compact';
+  let reachLabel = 'Compact & Relaxed';
+  if (span > 12) {
+    reachCategory = 'extended';
+    reachLabel = 'Wide Spread (Roll / Rotate)';
+  } else if (span >= 11) {
+    reachCategory = 'wide';
+    reachLabel = 'Full Octave Frame';
+  } else if (span >= 8) {
+    reachCategory = 'standard';
+    reachLabel = 'Medium Span';
+  }
+
+  // Keybed depth (in-and-out alignment along the keys)
+  let depthMode = 'front'; // 'front' | 'balanced' | 'inward'
+  let depthLabel = 'Standard Keybed Depth';
+  let depthDetail = 'Play on the front two-thirds of the white keys with fingers gently curved into a natural dome.';
+
+  if (thumbOnBlack || pinkyOnBlack || blackCount === n) {
+    depthMode = 'inward';
+    depthLabel = 'Inward Shift (~2.5 cm)';
+    depthDetail = blackCount === n
+      ? 'All chord tones are on black keys. Slide the entire forearm forward toward the fallboard so fingers contact the flat crown of the black keys with high stability.'
+      : `Because ${thumbOnBlack && pinkyOnBlack ? 'fingers 1 and 5 rest' : thumbOnBlack ? 'the thumb (1) rests' : 'the pinky (5) rests'} on a black key, move the whole forearm forward into the keybed instead of twisting the wrist sideways.`;
+  } else if (innerOnBlack && whiteCount > 0) {
+    depthMode = 'balanced';
+    depthLabel = 'Natural Chopin Topography';
+    depthDetail = 'Your longer inner fingers rest naturally on the raised black keys while shorter outer fingers stay on white keys — one of the most ergonomic hand shapes on the piano.';
+  }
+
+  // Wrist height & alignment
+  let wristHeight = 'neutral'; // 'neutral' | 'buoyant' | 'high-release'
+  let wristHeightLabel = 'Level & Supple (Neutral 0°)';
+  let wristAngleDeg = 0; // side-profile visual angle
+
+  if (reachCategory === 'extended') {
+    wristHeight = 'buoyant';
+    wristHeightLabel = 'Buoyant with Lateral Sweep';
+    wristAngleDeg = -8;
+  } else if (depthMode === 'inward') {
+    wristHeight = 'buoyant';
+    wristHeightLabel = 'Slightly Elevated (+5°)';
+    wristAngleDeg = -6;
+  } else if (reachCategory === 'wide') {
+    wristHeight = 'neutral';
+    wristHeightLabel = 'Level & Open-Palm';
+    wristAngleDeg = -3;
+  }
+
+  // Forearm rotation & alignment
+  let wristAlignment = 'straight';
+  let wristAlignmentLabel = 'Straight Forearm Axis';
+  let wristAlignmentDetail = 'Keep the forearm, wrist, and 3rd metacarpal aligned in one straight line behind the hand center.';
+  let rotationCue = 'Balanced weight centered through the middle of the arch.';
+
+  if (reachCategory === 'extended') {
+    wristAlignment = 'sweep';
+    wristAlignmentLabel = 'Forearm Roll & Sweep';
+    wristAlignmentDetail = hand === 'left'
+      ? 'Start with weight over finger 5, then smoothly roll the forearm rightward (pronation) through finger 2 into thumb 1 — never strain to hold all three rigidly.'
+      : 'Start with weight on thumb 1, then glide the forearm rightward (supination) through finger 2 to pinky 5 so the wrist stays completely tension-free.';
+    rotationCue = hand === 'left' ? 'Smooth clockwise pronation roll (5 → 2 → 1)' : 'Smooth clockwise supination roll (1 → 2 → 5)';
+  } else if (thumbOnBlack) {
+    wristAlignment = 'inward-aligned';
+    wristAlignmentLabel = 'Forward Arm Alignment (No Twist)';
+    wristAlignmentDetail = 'Avoid radial deviation (bending the wrist toward the thumb). Let the elbow drift slightly forward so the thumb stays straight and relaxed.';
+    rotationCue = 'Keep the thumb joint open — avoid tucking it underneath the palm.';
+  } else if (pinkyOnBlack) {
+    wristAlignment = 'support-5';
+    wristAlignmentLabel = 'Aligned Behind Finger 5';
+    wristAlignmentDetail = 'Bring the forearm slightly behind the outer edge of the hand so finger 5 stands tall on its firm outer pad rather than collapsing sideways.';
+    rotationCue = 'Gentle outer-hand support via subtle forearm balance.';
+  }
+
+  // Knuckle bridge & finger curvature
+  const knuckleMode = reachCategory === 'extended' || reachCategory === 'wide' ? 'open-arch' : 'rounded-bridge';
+  const knuckleLabel = knuckleMode === 'open-arch'
+    ? 'Wide Supported Arch (Open Palm)'
+    : 'Firm Knuckle Bridge (C-Curve)';
+  const knuckleDetail = knuckleMode === 'open-arch'
+    ? 'Allow fingers to uncurl slightly to span the interval while keeping the main knuckle bridge (MCP joints) elevated and springy.'
+    : 'Maintain a rounded, dome-like hand bridge as if holding a small orange; play on the fleshy pads near the fingertips and the outer side-tip of the thumb.';
+
+  // Dynamic technique checklist & common mistakes to avoid
+  const cues = [
+    {
+      title: 'Arm Weight & Release',
+      text: 'Drop the chord smoothly into the bottom of the keybed using relaxed forearm gravity, then release gripping tension immediately while holding the keys down.',
+    },
+    {
+      title: 'Wrist Alignment',
+      text: wristAlignmentDetail,
+    },
+    {
+      title: 'Keybed Positioning',
+      text: depthDetail,
+    },
+  ];
+
+  const mistakes = [];
+  if (thumbOnBlack) {
+    mistakes.push('Twisting the wrist sideways to reach the black key with finger 1 (causes tendon strain — slide forward instead).');
+  }
+  if (pinkyOnBlack) {
+    mistakes.push('Letting finger 5 collapse flat or buckle outward on the black key — keep the pinky gently curved and backed by arm weight.');
+  }
+  if (reachCategory === 'extended') {
+    mistakes.push('Locking the hand in a stiff stretch to strike all notes simultaneously — roll fluidly with a supple wrist instead.');
+  } else if (reachCategory === 'wide') {
+    mistakes.push('Dropping the wrist below the keybed during an octave reach, which compresses the carpal tunnel and weakens finger 5.');
+  }
+  if (mistakes.length < 2) {
+    mistakes.push('Dropping the wrist below the keyboard level or hiking the shoulders up while pressing the chord.');
+  }
+  if (mistakes.length < 3) {
+    mistakes.push('Collapsing the last finger joint (nail joint) inward — keep the fingertip firm and arch supported.');
+  }
+
+  // Ergonomic difficulty score (1 = effortless, 2 = moderate, 3 = stretch/attentive)
+  let comfortLevel = 'Effortless';
+  let comfortScore = 1;
+  if (reachCategory === 'extended' || (reachCategory === 'wide' && (thumbOnBlack || pinkyOnBlack))) {
+    comfortLevel = 'Stretch / Roll';
+    comfortScore = 3;
+  } else if (reachCategory === 'wide' || thumbOnBlack || pinkyOnBlack) {
+    comfortLevel = 'Attentive Alignment';
+    comfortScore = 2;
+  }
+
+  return {
+    hand,
+    span,
+    spanLabel,
+    reachCategory,
+    reachLabel,
+    depthMode,
+    depthLabel,
+    depthDetail,
+    wristHeight,
+    wristHeightLabel,
+    wristAngleDeg,
+    wristAlignment,
+    wristAlignmentLabel,
+    wristAlignmentDetail,
+    rotationCue,
+    knuckleMode,
+    knuckleLabel,
+    knuckleDetail,
+    thumbOnBlack,
+    pinkyOnBlack,
+    blackCount,
+    whiteCount,
+    comfortLevel,
+    comfortScore,
+    cues,
+    mistakes: mistakes.slice(0, 3),
+  };
+}
+
+// ============================================================================
+// 5 Most Common Voicings Generator (Single Hand & Both Hands)
+// ============================================================================
+
+function buildHandVoicing(intervals, chord, hand, targetCenter, minMidi, maxMidi) {
+  const notes = fitRegister(intervals, chord.rootPc, targetCenter, minMidi, maxMidi);
+  const fingers = assignFingering(notes, hand);
+  const technique = analyzeHandTechnique(notes, fingers, hand);
+  return {
+    notes: notes.map((midi, idx) => ({
+      midi,
+      name: formatPitchPretty(midiToNoteName(midi, chord.preferFlats)),
+      pitchClass: formatPitchPretty(midiToPitchClass(midi, chord.preferFlats)),
+      degree: getDegreeForMidi(midi, chord),
+      finger: fingers[idx],
+      isBlack: isBlackKey(midi),
+      hand,
+    })),
+    technique,
+  };
+}
+
+function generateFiveVoicings(chord, handMode = 'right') {
+  const { category, intervals } = chord.quality;
+  const isRH = handMode === 'right';
+  const isLH = handMode === 'left';
+  const isBoth = handMode === 'both';
+
+  // Target MIDI centers: RH around F4 (65), LH around F3 (53)
+  const rhCenter = 66;
+  const lhCenter = 53;
+  const rhMin = 55, rhMax = 84;
+  const lhMin = 36, lhMax = 65;
+
+  // Helper for slash chord bass override in Both Hands mode
+  const bassPcOffset = chord.slashBass
+    ? ((chord.slashBass.pc - chord.rootPc) % 12 + 12) % 12
+    : 0;
+
+  let specs = [];
+
+  if (category === 'triad') {
+    const [r, t, f] = intervals; // e.g., [0, 4, 7]
+    const inv1 = invertIntervals(intervals, 1); // [t, f, r+12]
+    const inv2 = invertIntervals(intervals, 2); // [f, r+12, t+12]
+    const octaveFull = [r, t, f, r + 12];
+    const openSpread = [r, f, t + 12]; // Root - 5th - 10th
+
+    if (!isBoth) {
+      specs = [
+        {
+          id: 1,
+          name: 'Root Position',
+          tag: 'Close Triad',
+          style: 'Classical / Pop Foundation',
+          description: 'The most grounded and recognizable form of the chord, stacked in consecutive thirds from the root upward.',
+          intervals: intervals,
+          centerShift: 0,
+        },
+        {
+          id: 2,
+          name: '1st Inversion',
+          tag: '3rd on Bottom',
+          style: 'Smooth Voice Leading',
+          description: 'Places the 3rd at the bottom and the root on top, creating a brighter, more lyrical sound with minimal hand movement between chords.',
+          intervals: inv1,
+          centerShift: 0,
+        },
+        {
+          id: 3,
+          name: '2nd Inversion',
+          tag: '5th on Bottom',
+          style: 'Pop & Cadential',
+          description: 'Centers the root in the middle of the hand. Extremely common in pop accompaniment and classical cadences for its resonant, open ring.',
+          intervals: inv2,
+          centerShift: -2,
+        },
+        {
+          id: 4,
+          name: 'Full Octave Triad',
+          tag: '4-Note Rich',
+          style: 'Ballad & Orchestral',
+          description: 'Doubles the root an octave above for a bold, full-bodied texture. Builds a strong octave hand frame while keeping inner fingers relaxed.',
+          intervals: octaveFull,
+          centerShift: 1,
+        },
+        {
+          id: 5,
+          name: 'Open Spread (10th)',
+          tag: 'Wide Ballad',
+          style: 'Modern / Cinematic',
+          description: 'Moves the 3rd up an octave (a 10th above the root) for lush, cinematic warmth. Roll smoothly with a gentle forearm sweep if a 10th exceeds your reach.',
+          intervals: openSpread,
+          centerShift: isLH ? -3 : 0,
+        },
+      ];
+    } else {
+      specs = [
+        {
+          id: 1,
+          name: 'Classic Pop Block',
+          tag: 'Root Bass + Close RH',
+          style: 'Pop / Rock / Singer-Songwriter',
+          description: 'Left hand anchors a sturdy root-octave shell while the right hand plays a crisp root-position triad above Middle C.',
+          lh: [bassPcOffset, bassPcOffset + 12],
+          rh: intervals,
+          lhCenter: 46, rhCenter: 65,
+        },
+        {
+          id: 2,
+          name: 'Smooth 1st Inversion',
+          tag: 'Open 5th LH + 1st Inv RH',
+          style: 'Voice-Led Accompaniment',
+          description: 'Left hand plays a warm open fifth (no muddy low thirds) while the right hand takes 1st inversion for effortless chord transitions.',
+          lh: [bassPcOffset, bassPcOffset + 7],
+          rh: inv1,
+          lhCenter: 48, rhCenter: 66,
+        },
+        {
+          id: 3,
+          name: 'Resonant 2nd Inversion',
+          tag: '1-5-8 LH + 2nd Inv RH',
+          style: 'Worship / Pop Ballad',
+          description: 'A wide, shimmering ballad texture: left hand holds a 1-5-8 octave frame while the right hand sits comfortably in 2nd inversion.',
+          lh: [bassPcOffset, bassPcOffset + 7, bassPcOffset + 12],
+          rh: inv2,
+          lhCenter: 48, rhCenter: 64,
+        },
+        {
+          id: 4,
+          name: 'Full Four-Note Right Hand',
+          tag: 'Octave Bass + Doubled RH',
+          style: 'Rich Piano Solo',
+          description: 'Concert-style fullness with doubled root octaves in both hands. Keep both wrists buoyant to absorb the combined arm weight.',
+          lh: [bassPcOffset, bassPcOffset + 12],
+          rh: octaveFull,
+          lhCenter: 45, rhCenter: 67,
+        },
+        {
+          id: 5,
+          name: 'Open Modern Spread',
+          tag: 'Wide Shell + Open Upper',
+          style: 'Cinematic / Film Score',
+          description: 'Distributes the chord across two octaves with generous air between notes so every overtone rings clearly without muddiness.',
+          lh: [bassPcOffset, bassPcOffset + 7],
+          rh: [t, r + 12, f + 12],
+          lhCenter: 46, rhCenter: 69,
+        },
+      ];
+    }
+  } else if (category === 'seventh') {
+    const [r, t, f, s] = intervals; // e.g., [0, 4, 7, 11]
+    const inv1 = invertIntervals(intervals, 1);
+    const inv2 = invertIntervals(intervals, 2);
+    const inv3 = invertIntervals(intervals, 3);
+    const shell = [r, t, s]; // Classic R-3-7 shell
+
+    if (!isBoth) {
+      specs = [
+        {
+          id: 1,
+          name: 'Root Position',
+          tag: 'Close 7th',
+          style: 'Fundamental Harmony',
+          description: 'All four chord tones stacked closely from the root. Essential for learning the chord’s complete harmonic color.',
+          intervals: intervals,
+          centerShift: 0,
+        },
+        {
+          id: 2,
+          name: '1st Inversion',
+          tag: '3rd on Bottom',
+          style: 'Jazz & Pop Comping',
+          description: 'Places the 3rd on the bottom and creates a tight expressive rub between the 7th and root near the top of the hand.',
+          intervals: inv1,
+          centerShift: 0,
+        },
+        {
+          id: 3,
+          name: '2nd Inversion',
+          tag: '5th on Bottom',
+          style: 'Smooth Comping',
+          description: 'Tucks the rich 7th-to-root tension right inside the center of the voicing — one of the sweetest, most balanced close 7th shapes.',
+          intervals: inv2,
+          centerShift: -2,
+        },
+        {
+          id: 4,
+          name: '3rd Inversion',
+          tag: '7th on Bottom',
+          style: 'Passing & Contemporary',
+          description: 'Leads with the 7th on the bottom, giving the chord instant forward momentum and a sparkling, modern top register.',
+          intervals: inv3,
+          centerShift: -3,
+        },
+        {
+          id: 5,
+          name: 'Jazz Shell (R–3–7)',
+          tag: '3-Note Essential',
+          style: 'Jazz / Neo-Soul / R&B',
+          description: 'Omits the 5th to spotlight the root and the two guide tones (3rd & 7th). Effortless to play cleanly and leaves wide room for melody.',
+          intervals: shell,
+          centerShift: isLH ? -1 : 0,
+        },
+      ];
+    } else {
+      specs = [
+        {
+          id: 1,
+          name: 'Root & 5th + Close 7th',
+          tag: 'Standard Two-Hand',
+          style: 'Pop / Soul / Standards',
+          description: 'Left hand lays down a clean Root-5th foundation while the right hand articulates the complete 4-note 7th chord clearly.',
+          lh: [bassPcOffset, bassPcOffset + 7],
+          rh: intervals,
+          lhCenter: 47, rhCenter: 66,
+        },
+        {
+          id: 2,
+          name: 'Shell Bass + Upper Triad',
+          tag: 'R–7 LH + 3–5–R RH',
+          style: 'Jazz & Neo-Soul Standard',
+          description: 'Classic pianist’s split: left hand holds the warm Root + 7th shell while the right hand floats the upper chord tones cleanly above.',
+          lh: [bassPcOffset, s],
+          rh: [t, f, r + 12],
+          lhCenter: 49, rhCenter: 67,
+        },
+        {
+          id: 3,
+          name: 'Drop-2 Spread',
+          tag: 'Split 2 + 2',
+          style: 'Cocktail / Jazz Ballad',
+          description: 'Splits the four tones evenly (Root + 5th in LH, 7th + 3rd in RH) for an ultra-transparent, harp-like concert grand resonance.',
+          lh: [bassPcOffset, f],
+          rh: [s, t + 12, f + 12],
+          lhCenter: 47, rhCenter: 68,
+        },
+        {
+          id: 4,
+          name: 'Guide-Tone Comping',
+          tag: 'Root Bass + 2nd Inv RH',
+          style: 'Smooth Voice Leading',
+          description: 'Anchors the octave bass while the right hand settles into 2nd inversion right around Middle C–G4 for lush, velvety warmth.',
+          lh: [bassPcOffset, bassPcOffset + 12],
+          rh: inv2,
+          lhCenter: 44, rhCenter: 65,
+        },
+        {
+          id: 5,
+          name: 'Open 3-7 Shell Spread',
+          tag: 'R–5–7 LH + 3–5–7 RH',
+          style: 'Gospel / Modern R&B',
+          description: 'A lush contemporary spread voicing with rich midrange warmth and zero hand collision.',
+          lh: [bassPcOffset, f, s],
+          rh: [t, f, r + 12],
+          lhCenter: 49, rhCenter: 69,
+        },
+      ];
+    }
+  } else if (category === 'add9') {
+    const [r, t, f, n9] = intervals; // [0, 4, 7, 14]
+    const closeCluster = [r, n9 - 12, t, f]; // C-D-E-G (iconic pop cluster!)
+    const spreadAdd9 = [r, f, n9, t + 12]; // rolled open or [r, f, n9]
+    const inv1Add9 = [t, f, r + 12, n9]; // E-G-C-D
+    const inv2Add9 = [f, r + 12, n9, t + 12]; // G-C-D-E
+    const open3Note = [r, f, n9]; // C-G-D (open pop 9th)
+
+    if (!isBoth) {
+      specs = [
+        {
+          id: 1,
+          name: 'Close Cluster (R–2–3–5)',
+          tag: 'Signature Pop',
+          style: 'Pop / Acoustic Ballad',
+          description: 'Tucks the 9th down as a 2nd right between the root and 3rd. Produces that shimmering, intimate piano ballad sparkle in a compact 5th span.',
+          intervals: closeCluster,
+          centerShift: 0,
+        },
+        {
+          id: 2,
+          name: '1st Inversion (3–5–R–9)',
+          tag: '3rd on Bottom',
+          style: 'Contemporary / Film',
+          description: 'Places the shimmery root–9th rub at the very top of the voicing for bell-like clarity.',
+          intervals: inv1Add9,
+          centerShift: 0,
+        },
+        {
+          id: 3,
+          name: '2nd Inversion (5–R–2–3)',
+          tag: '5th on Bottom',
+          style: 'Smooth Pop Comping',
+          description: 'Wraps the warm 2nd–3rd cluster at the top of a resonant 5th foundation. Effortless for rapid chord changes.',
+          intervals: inv2Add9,
+          centerShift: -2,
+        },
+        {
+          id: 4,
+          name: 'Open Fifth + 9th (R–5–9)',
+          tag: 'Airy 3-Note',
+          style: 'Ambient / Left-Hand Pattern',
+          description: 'A wide, floating 3-note spread (Root–5th–9th). Roll smoothly with a gentle wrist sweep for expansive arpeggiated accompaniment.',
+          intervals: open3Note,
+          centerShift: isLH ? -2 : -1,
+        },
+        {
+          id: 5,
+          name: 'Root + 3rd + 5th + High 9th',
+          tag: 'Wide Extended',
+          style: 'Solo Piano / Jazz Pop',
+          description: 'Puts the 9th on top in its true upper-extension register. Keep the palm open and wrist buoyant across the wide 9th span.',
+          intervals: [r, t, f, n9],
+          centerShift: -1,
+        },
+      ];
+    } else {
+      specs = [
+        {
+          id: 1,
+          name: 'Pop Ballad Classic',
+          tag: '1–5–8 LH + Cluster RH',
+          style: 'Pop / Adele / Coldplay',
+          description: 'The quintessential modern ballad voicing: open left-hand octave/5th supporting the glistening R–2–3–5 cluster in the right hand.',
+          lh: [bassPcOffset, bassPcOffset + 7, bassPcOffset + 12],
+          rh: closeCluster,
+          lhCenter: 47, rhCenter: 66,
+        },
+        {
+          id: 2,
+          name: 'Open 1–5–9 + Upper Triad',
+          tag: 'Airy Spread',
+          style: 'Cinematic / Neo-Classical',
+          description: 'Left hand sweeps Root–5th–9th while the right hand rings out a clean triad above for expansive concert hall depth.',
+          lh: [bassPcOffset, f, n9],
+          rh: [t, f, r + 12],
+          lhCenter: 49, rhCenter: 70,
+        },
+        {
+          id: 3,
+          name: '1st Inversion Shimmer',
+          tag: 'Root–5th LH + 3–5–R–9 RH',
+          style: 'Acoustic / Folk Piano',
+          description: 'Places the 9th right on top of the right hand like a crystalline melody note.',
+          lh: [bassPcOffset, bassPcOffset + 7],
+          rh: inv1Add9,
+          lhCenter: 47, rhCenter: 67,
+        },
+        {
+          id: 4,
+          name: '2nd Inversion Cushion',
+          tag: 'Octave Bass + 5–R–2–3 RH',
+          style: 'Worship / Pop',
+          description: 'Warm mid-register chord cushion that stays out of the vocalist’s way while sounding rich and full.',
+          lh: [bassPcOffset, bassPcOffset + 12],
+          rh: inv2Add9,
+          lhCenter: 44, rhCenter: 65,
+        },
+        {
+          id: 5,
+          name: 'Wide Two-Hand Spread',
+          tag: 'R–5 LH + 9–3–5–R RH',
+          style: 'Modern Solo Piano',
+          description: 'Spreads every chord tone evenly across two and a half octaves for maximum clarity and warmth.',
+          lh: [bassPcOffset, f],
+          rh: [n9 - 12, t, f, r + 12],
+          lhCenter: 46, rhCenter: 68,
+        },
+      ];
+    }
+  } else {
+    // Extended chords (9, maj9, m9, 13, 7b9, 7#9)
+    const r = intervals[0];
+    const t = intervals[1];
+    const f = intervals[2];
+    const s = intervals[3];
+    const n9 = intervals[4];
+    const has13 = intervals.length > 5;
+    const n13 = has13 ? intervals[5] : null;
+
+    // Normalize 9th into close register above 7th or 3rd
+    const rootlessA = has13
+      ? [t, n13 - 12, s, n9] // 3 - 6(13) - 7 - 9? Actually standard Bill Evans 13th A: 3 - 13 - b7 - 9? Better: [t, f, s, n9] or [t, n13-12, s, n9] -> let's sort cleanly!
+      : [t, f, s, n9]; // 3 - 5 - 7 - 9 (span 10-11 st!)
+    const rootlessA13 = has13 ? [t, n13 - 12, s, n9].sort((a, b) => a - b) : rootlessA;
+    // Wait: for C13: t=4(E), s=10(Bb), n9=14(D), n13=21(A). Standard Rootless A for C13 is E-A-Bb-D? No, E-G-A-Bb-D or E-A-D (quartal) or [4, 9, 10, 14] = E-A-Bb-D? Wait: A is 13, Bb is b7 -> A below Bb is a minor 2nd clash! Standard jazz Bill Evans 13th Type A is [3, 13? No: 3 - 5? No: 3 - b7 - 9 - 13 = E - Bb - D - A -> E4(4), A4(9) is below Bb4(10)! Actually Type A for C13 is [t, s, n9, n13]? That's E-Bb-D-A (17 semitones, too wide for 1 hand). Playable 1-hand Type A for C13 is [t, n9-12? No: b7 - 9 - 3 - 13 = Bb - D - E - A (11 semitones!)] YES!!
+    // Let's verify:
+    // C13 Type B (7-9-3-13): Bb3(10) - D4(14) - E4(16) - A4(21) -> span = 11 semitones! Pure jazz gold!
+    // C13 Type A (3-13-b7-9? No, 3-5-b7-9 -> or 3-b7-9-13 is split, or 3-6-b7-9? Better: Type A = [3, 13-12? no, 3(4) - 5(7) - b7(10) - 9(14) is C9; for C13: Type A = E-G-A-D (3-5-13-9)? Or [4, 10, 14, 21] split across hands! For 1-hand C13: [10, 14, 16, 21] (Bb-D-E-A, span 11!), [4, 9, 10, 14]? No, avoid 13 below b7; [4, 7, 10, 14] (E-G-Bb-D), [10, 12, 16, 21] (Bb-C-E-A = 11 st!), [0, 4, 10, 14] (C-E-Bb-D rolled), [4, 10, 14] (3-b7-9 shell!).
+    const typeA = has13 ? [s, n9, t + 12, n13] : [t, f, s, n9]; // for 13: b7-9-3-13 (span 11!); for 9: 3-5-7-9 (span 10-11!)
+    const typeB = has13 ? [t, f, s, n9] : [s, n9, t + 12, f + 12]; // for 9: 7-9-3-5 (span 8-9 st!)
+    const compactColor = [r, n9 - 12, t, s]; // R - 2 - 3 - 7 (for Cmaj9: C-D-E-B, 11 st; Cm9: C-D-Eb-Bb, 10 st!)
+    const shellColor = has13 ? [t, s, n13 - 12 + 12] : [r, t, s, n9]; // Wait: for 13: [r, t, s] or [s, t+12, n13] -> [s, t+12, n13] = Bb-E-A (11 st, iconic Kenny Barron/Bill Evans 3-note 13th!)
+    const invTop9 = has13 ? [r, s, n9, t + 12] : [f, s, n9, t + 12]; // 5-7-9-3 (span 9 st!)
+
+    if (!isBoth) {
+      specs = [
+        {
+          id: 1,
+          name: has13 ? 'Rootless Type B (♭7–9–3–13)' : 'Rootless Type A (3–5–7–9)',
+          tag: 'Jazz Standard #1',
+          style: 'Bill Evans / Modern Jazz',
+          description: has13
+            ? 'The quintessential 1-hand jazz 13th voicing: guide tones (♭7 & 3) frame the lush 9th and 13th within a single compact major 7th span.'
+            : 'The #1 piano voicing for 9th chords. Drops the root (often played by bass or LH) so all four color tones sit comfortably under one hand.',
+          intervals: typeA,
+          centerShift: has13 ? -4 : -1,
+        },
+        {
+          id: 2,
+          name: has13 ? 'Rootless 9th (3–5–♭7–9)' : 'Rootless Type B (7–9–3–5)',
+          tag: 'Jazz Standard #2',
+          style: 'Smooth Comping',
+          description: has13
+            ? 'Focuses on the warm 3–5–♭7–9 upper structure with effortless fingering and clean voice leading.'
+            : 'Inverts Type A so the 7th sits on the bottom and the 9th creates a crisp, soulful rub against the 3rd in the center of the hand.',
+          intervals: typeB,
+          centerShift: -3,
+        },
+        {
+          id: 3,
+          name: 'Rooted Compact (R–2–3–7)',
+          tag: 'Self-Contained',
+          style: 'Solo Piano / Neo-Soul',
+          description: 'Includes the root right inside a single hand by tucking the 9th next to the 3rd, creating warm, velvety solo harmony.',
+          intervals: compactColor,
+          centerShift: 0,
+        },
+        {
+          id: 4,
+          name: has13 ? 'Quartal 13th Shell (♭7–3–13)' : 'Upper Color (5–7–9–3)',
+          tag: has13 ? 'Modern Quartal' : 'Inverted Color',
+          style: 'Neo-Soul / Fusion',
+          description: has13
+            ? 'A sleek, open 3-note quartal shell (tritone + 4th) beloved by modern jazz and gospel pianists for its effortless clarity.'
+            : 'Places the 3rd on top for a singing melody tone while keeping the warm 7–9 cluster tucked cleanly underneath.',
+          intervals: has13 ? [s, t + 12, n13] : invTop9,
+          centerShift: -4,
+        },
+        {
+          id: 5,
+          name: 'Rooted Open Spread',
+          tag: 'Wide Ballad Roll',
+          style: 'Ballad / R&B Solo',
+          description: 'Spans from the root up to the 9th/3rd for a full, self-accompanied ballad sound. Roll smoothly with a relaxed wrist sweep.',
+          intervals: has13 ? [r, s, n9, t + 12] : [r, t, s, n9],
+          centerShift: isLH ? -4 : -2,
+        },
+      ];
+    } else {
+      specs = [
+        {
+          id: 1,
+          name: 'Bass + Rootless Type A',
+          tag: 'Jazz Trio Standard',
+          style: 'Jazz / R&B / Neo-Soul',
+          description: 'Left hand grounds the root & 5th while the right hand floats the iconic Type A color voicing cleanly in the middle register.',
+          lh: [bassPcOffset, bassPcOffset + 7],
+          rh: typeA,
+          lhCenter: 45, rhCenter: 67,
+        },
+        {
+          id: 2,
+          name: 'Shell LH + Upper Color RH',
+          tag: 'R–7 LH + 3–5–9 RH',
+          style: 'Modern Ballad / Gospel',
+          description: 'Left hand holds the defining Root + 7th shell while the right hand delivers a crystal-clear upper triad with the 9th on top.',
+          lh: [bassPcOffset, s],
+          rh: has13 ? [t, n13 - 12, n9] : [t, f, n9],
+          lhCenter: 47, rhCenter: 68,
+        },
+        {
+          id: 3,
+          name: 'Bass + Rootless Type B',
+          tag: 'Warm Midrange',
+          style: 'Bill Evans / Smooth Jazz',
+          description: 'A slightly darker, velvety distribution with the 7th–9th warmth right above the left-hand root.',
+          lh: [bassPcOffset, bassPcOffset + 12],
+          rh: typeB,
+          lhCenter: 43, rhCenter: 65,
+        },
+        {
+          id: 4,
+          name: 'Two-Hand Open Spread',
+          tag: 'R–5–9 LH + 3–7–R RH',
+          style: 'Contemporary Solo Piano',
+          description: 'Spreads the lush 9th into the left hand’s top voice while the right hand crowns the harmony with guide tones and chord color.',
+          lh: [bassPcOffset, f, n9],
+          rh: has13 ? [s, t + 12, n13] : [t, f, s, n9],
+          lhCenter: 48, rhCenter: 69,
+        },
+        {
+          id: 5,
+          name: 'Quartal Neo-Soul Voicing',
+          tag: 'Modern Open',
+          style: 'Robert Glasper / Neo-Soul',
+          description: 'Stacks fourth-rich intervals across both hands for a spacious, shimmering contemporary studio sound.',
+          lh: [bassPcOffset, s],
+          rh: has13 ? [n9 - 12, t, n13 - 12, r + 12] : [n9 - 12, f, s, t + 12],
+          lhCenter: 47, rhCenter: 67,
+        },
+      ];
+    }
+  }
+
+  return specs.map(spec => {
+    if (isBoth) {
+      const lhData = buildHandVoicing(spec.lh, chord, 'left', spec.lhCenter || 47, 36, 62);
+      // Ensure RH lowest note is strictly above LH highest note (no hand collision!)
+      const lhTop = lhData.notes[lhData.notes.length - 1].midi;
+      let rhData = buildHandVoicing(spec.rh, chord, 'right', Math.max(spec.rhCenter || 66, lhTop + 6), Math.max(54, lhTop + 2), 84);
+      // If still overlapping, bump RH up an octave
+      if (rhData.notes[0].midi <= lhTop) {
+        rhData = buildHandVoicing(spec.rh.map(x => x + 12), chord, 'right', lhTop + 10, lhTop + 2, 84);
+      }
+      return {
+        id: spec.id,
+        name: spec.name,
+        tag: spec.tag,
+        style: spec.style,
+        description: spec.description,
+        handMode: 'both',
+        left: lhData,
+        right: rhData,
+        allNotes: [...lhData.notes, ...rhData.notes].sort((a, b) => a.midi - b.midi),
+      };
+    } else {
+      const hand = isRH ? 'right' : 'left';
+      const baseCenter = isRH ? rhCenter : lhCenter;
+      const minM = isRH ? rhMin : lhMin;
+      const maxM = isRH ? rhMax : lhMax;
+      const handData = buildHandVoicing(spec.intervals, chord, hand, baseCenter + (spec.centerShift || 0), minM, maxM);
+      return {
+        id: spec.id,
+        name: spec.name,
+        tag: spec.tag,
+        style: spec.style,
+        description: spec.description,
+        handMode: hand,
+        left: isLH ? handData : null,
+        right: isRH ? handData : null,
+        allNotes: handData.notes,
+      };
+    }
+  });
+}
+
+const POPULAR_CHORDS = [
+  'Cmaj7', 'Dm7', 'G7', 'Am9', 'Fmaj7',
+  'Bb', 'Ebadd9', 'F#m7', 'C13', 'Bm7b5',
+  'D', 'Abmaj7', 'E7#9', 'Gsus4', 'C',
+];
+
+const ROOTS_LIST = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'];
+
+// ============================================================================
+// Web Audio API Warm Piano Synthesizer
+// ============================================================================
+
+class PianoAudioEngine {
+  constructor() {
+    this.ctx = null;
+    this.masterGain = null;
+    this.muted = false;
+  }
+
+  ensureContext() {
+    if (!this.ctx) {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      this.ctx = new AudioCtx();
+      this.masterGain = this.ctx.createGain();
+      this.masterGain.gain.value = 0.55;
+
+      // Subtle warm compressor to prevent clipping on rich 7-note two-hand chords
+      const comp = this.ctx.createDynamicsCompressor();
+      comp.threshold.value = -14;
+      comp.knee.value = 18;
+      comp.ratio.value = 4;
+      comp.attack.value = 0.005;
+      comp.release.value = 0.15;
+
+      this.masterGain.connect(comp);
+      comp.connect(this.ctx.destination);
+    }
+    if (this.ctx.state === 'suspended') {
+      this.ctx.resume();
+    }
+    // iOS Safari unlock: play a 1-sample silent buffer once on first user gesture
+    if (!this._iosUnlocked && this.ctx) {
+      try {
+        const buf = this.ctx.createBuffer(1, 1, 22050);
+        const src = this.ctx.createBufferSource();
+        src.buffer = buf;
+        src.connect(this.ctx.destination);
+        src.start(0);
+        this._iosUnlocked = true;
+      } catch (_) {}
+    }
+  }
+
+  midiToFreq(midi) {
+    return 440 * Math.pow(2, (midi - 69) / 12);
+  }
+
+  playNote(midi, startTimeOffset = 0, duration = 2.0, velocity = 0.72) {
+    if (this.muted) return;
+    this.ensureContext();
+
+    const now = this.ctx.currentTime + startTimeOffset;
+    const freq = this.midiToFreq(midi);
+
+    // Stereo panning gently across the keyboard (low = left, high = right)
+    const pan = Math.max(-0.55, Math.min(0.55, (midi - 60) / 36));
+    const panner = this.ctx.createStereoPanner ? this.ctx.createStereoPanner() : null;
+    if (panner) panner.pan.setValueAtTime(pan, now);
+
+    // Warm lowpass filter mimicking piano felt hammer brightness decay
+    const filter = this.ctx.createBiquadFilter();
+    filter.type = 'lowpass';
+    const peakCutoff = Math.min(6200, freq * 8 + 1200);
+    const tailCutoff = Math.min(2000, freq * 2.5 + 320);
+    filter.frequency.setValueAtTime(peakCutoff, now);
+    filter.frequency.exponentialRampToValueAtTime(tailCutoff, now + 0.55);
+    filter.Q.value = 0.7;
+
+    // Note amplitude envelope (fast hammer attack, natural acoustic decay)
+    const env = this.ctx.createGain();
+    const peakAmp = 0.24 * velocity;
+    env.gain.setValueAtTime(0.0001, now);
+    env.gain.linearRampToValueAtTime(peakAmp, now + 0.011);
+    env.gain.exponentialRampToValueAtTime(peakAmp * 0.45, now + 0.26);
+    env.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+    // Additive harmonics for rich acoustic/electric grand warmth
+    const partials = [
+      { mult: 1.0, type: 'triangle', gain: 0.72, detune: 0 },
+      { mult: 2.0, type: 'sine',     gain: 0.24, detune: 1.2 },
+      { mult: 3.0, type: 'sine',     gain: 0.09, detune: -1.4 },
+      { mult: 4.0, type: 'sine',     gain: 0.035, detune: 2.0 },
+    ];
+
+    partials.forEach(p => {
+      const osc = this.ctx.createOscillator();
+      const pGain = this.ctx.createGain();
+      osc.type = p.type;
+      osc.frequency.setValueAtTime(freq * p.mult, now);
+      osc.detune.setValueAtTime(p.detune, now);
+      pGain.gain.setValueAtTime(p.gain, now);
+      osc.connect(pGain);
+      pGain.connect(filter);
+      osc.start(now);
+      osc.stop(now + duration + 0.06);
+    });
+
+    filter.connect(env);
+    if (panner) {
+      env.connect(panner);
+      panner.connect(this.masterGain);
+    } else {
+      env.connect(this.masterGain);
+    }
+  }
+
+  playChord(notes, mode = 'block', onEachNote = null) {
+    if (!notes || notes.length === 0) return;
+    const sorted = [...notes].sort((a, b) => a.midi - b.midi);
+
+    // Slight human strum (14ms) in block mode sounds much warmer than robotic 0ms
+    const step = mode === 'arpeggio' ? 0.17 : mode === 'roll' ? 0.055 : 0.014;
+    const dur = mode === 'arpeggio' ? 1.85 : 2.25;
+    const velScale = Math.min(1, 3.6 / Math.sqrt(sorted.length * 2.5));
+
+    sorted.forEach((n, idx) => {
+      const offset = idx * step;
+      this.playNote(n.midi, offset, dur, 0.72 * velScale);
+      if (onEachNote) {
+        setTimeout(() => onEachNote(n.midi), Math.round(offset * 1000));
+      }
+    });
+  }
+}
+
+const audioEngine = new PianoAudioEngine();
+
+// ============================================================================
+// Interactive SVG Piano Keyboard + Anatomical Top-Down Hand Overlay
+// ============================================================================
+
+const START_MIDI = 36; // C2
+const END_MIDI = 84;   // C6 (49 keys: 29 white, 20 black)
+
+const WHITE_W = 40;
+const WHITE_H = 204;
+const BLACK_W = 24;
+const BLACK_H = 124;
+const KEY_TOP = 26;
+const SVG_H = 376;
+
+// Precompute layout for C2..C6
+function buildKeyLayout() {
+  const whites = [];
+  const blacks = [];
+  const byMidi = new Map();
+
+  let whiteIdx = 0;
+  for (let midi = START_MIDI; midi <= END_MIDI; midi++) {
+    const black = isBlackKey(midi);
+    if (!black) {
+      const x = whiteIdx * WHITE_W;
+      const key = {
+        midi,
+        isBlack: false,
+        x,
+        y: KEY_TOP,
+        w: WHITE_W,
+        h: WHITE_H,
+        cx: x + WHITE_W / 2,
+        whiteIdx,
+      };
+      whites.push(key);
+      byMidi.set(midi, key);
+      whiteIdx++;
+    } else {
+      // Position black key realistically relative to the preceding white key
+      const pc = midi % 12;
+      // Subtle acoustic piano offset (C#/F# shifted slightly left, D#/A# slightly right)
+      let bias = 0;
+      if (pc === 1 || pc === 6) bias = -2.2;
+      if (pc === 3 || pc === 10) bias = 2.2;
+      const prevWhiteRight = whiteIdx * WHITE_W;
+      const x = prevWhiteRight - BLACK_W / 2 + bias;
+      const key = {
+        midi,
+        isBlack: true,
+        x,
+        y: KEY_TOP,
+        w: BLACK_W,
+        h: BLACK_H,
+        cx: x + BLACK_W / 2,
+      };
+      blacks.push(key);
+      byMidi.set(midi, key);
+    }
+  }
+
+  return {
+    whites,
+    blacks,
+    byMidi,
+    totalWidth: whiteIdx * WHITE_W,
+  };
+}
+
+const LAYOUT = buildKeyLayout();
+
+const HAND_THEME = {
+  left: {
+    fill: 'rgba(245, 158, 11, 0.24)',
+    fillSoft: 'rgba(245, 158, 11, 0.10)',
+    stroke: '#f59e0b',
+    strokeBright: '#fbbf24',
+    keyWhite: '#f59e0b',
+    keyWhiteDark: '#d97706',
+    keyBlack: '#f59e0b',
+    badgeBg: '#b45309',
+    badgeBorder: '#fde68a',
+    glow: 'rgba(245, 158, 11, 0.45)',
+    label: 'LH',
+  },
+  right: {
+    fill: 'rgba(56, 189, 248, 0.24)',
+    fillSoft: 'rgba(56, 189, 248, 0.10)',
+    stroke: '#38bdf8',
+    strokeBright: '#7dd3fc',
+    keyWhite: '#0ea5e9',
+    keyWhiteDark: '#0284c7',
+    keyBlack: '#38bdf8',
+    badgeBg: '#0369a1',
+    badgeBorder: '#bae6fd',
+    glow: 'rgba(56, 189, 248, 0.45)',
+    label: 'RH',
+  },
+};
+
+function createSvgEl(tag, attrs = {}) {
+  const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    el.setAttribute(k, String(v));
+  }
+  return el;
+}
+
+// Compute anatomical finger contact point on a key (kept cleanly clear of note & degree labels)
+function getKeyContactPoint(key, finger, depthMode) {
+  if (key.isBlack) {
+    // Contact near the lower flat crown of the black key (well below note & degree at top)
+    const yOff = finger === 1 ? 104 : finger === 5 ? 100 : 94;
+    return { x: key.cx, y: KEY_TOP + yOff };
+  }
+  // White key contact: strictly between degree row (KEY_TOP+135) and note row (KEY_TOP+197)
+  const shift = depthMode === 'inward' ? -6 : depthMode === 'balanced' ? -2 : 0;
+  let baseOff = 161;
+  if (finger === 1) baseOff = 165;
+  else if (finger === 5) baseOff = 163;
+  else if (finger === 3) baseOff = 156;
+  else if (finger === 2 || finger === 4) baseOff = 159;
+  return { x: key.cx, y: KEY_TOP + baseOff + shift };
+}
+
+// Render an anatomical top-down hand silhouette anchored to active notes
+function buildHandOverlay(handData) {
+  const { notes, technique } = handData;
+  const hand = technique.hand; // 'left' | 'right'
+  const theme = HAND_THEME[hand];
+  const g = createSvgEl('g', { class: `hand-overlay hand-${hand}` });
+
+  // Map finger number -> target key contact point
+  const activeFingers = new Map();
+  let sumX = 0;
+  let minX = Infinity;
+  let maxX = -Infinity;
+
+  notes.forEach(n => {
+    const key = LAYOUT.byMidi.get(n.midi);
+    if (!key) return;
+    const pt = getKeyContactPoint(key, n.finger, technique.depthMode);
+    activeFingers.set(n.finger, { ...pt, note: n, key });
+    sumX += pt.x;
+    if (pt.x < minX) minX = pt.x;
+    if (pt.x > maxX) maxX = pt.x;
+  });
+
+  if (activeFingers.size === 0) return g;
+
+  const spanPx = Math.max(40, maxX - minX);
+  const centerX = (minX + maxX) / 2;
+
+  // Determine vertical placement of palm/knuckle bridge & wrist based on keybed depth
+  const depthShiftY = technique.depthMode === 'inward' ? -26 : technique.depthMode === 'balanced' ? -8 : 0;
+  const knuckleY = KEY_TOP + WHITE_H + 22 + depthShiftY;
+  const wristY = KEY_TOP + WHITE_H + 86 + depthShiftY;
+  const forearmBottomY = SVG_H + 8;
+
+  // Direction sign: for right hand, thumb (1) is on the LEFT (-x) and pinky (5) on the RIGHT (+x)
+  // For left hand, pinky (5) is on the LEFT (-x) and thumb (1) on the RIGHT (+x)
+  const dir = hand === 'right' ? 1 : -1;
+
+  // Compute MCP knuckle positions for fingers 1..5
+  const palmHalfW = Math.min(Math.max(spanPx * 0.42, 40), 76);
+  const knuckles = {
+    1: { x: centerX - dir * (palmHalfW * 0.96), y: knuckleY + 26 },
+    2: { x: centerX - dir * (palmHalfW * 0.62), y: knuckleY - 4 },
+    3: { x: centerX - dir * (palmHalfW * 0.14), y: knuckleY - 10 },
+    4: { x: centerX + dir * (palmHalfW * 0.34), y: knuckleY - 5 },
+    5: { x: centerX + dir * (palmHalfW * 0.78), y: knuckleY + 5 },
+  };
+
+  // Wrist edges
+  const wristHalfW = 30;
+  const wristX = centerX + dir * (technique.wristAlignment === 'support-5' ? 10 : 0);
+
+  // 1. Forearm + Wrist silhouette
+  const forearmPath = [
+    `M ${wristX - wristHalfW - 8} ${forearmBottomY}`,
+    `L ${wristX - wristHalfW} ${wristY}`,
+    `Q ${wristX - wristHalfW * 0.9} ${wristY - 22} ${hand === 'right' ? knuckles[1].x - 6 : knuckles[5].x - 8} ${hand === 'right' ? knuckles[1].y + 8 : knuckles[5].y + 10}`,
+    `L ${hand === 'right' ? knuckles[2].x - 6 : knuckles[4].x - 4} ${knuckleY - 6}`,
+    `Q ${centerX} ${knuckleY - 16} ${hand === 'right' ? knuckles[5].x + 8 : knuckles[1].x + 6} ${hand === 'right' ? knuckles[5].y + 4 : knuckles[1].y + 8}`,
+    `Q ${wristX + wristHalfW * 0.9} ${wristY - 22} ${wristX + wristHalfW} ${wristY}`,
+    `L ${wristX + wristHalfW + 8} ${forearmBottomY}`,
+    'Z',
+  ].join(' ');
+
+  g.appendChild(createSvgEl('path', {
+    d: forearmPath,
+    fill: theme.fill,
+    stroke: theme.stroke,
+    'stroke-width': 1.8,
+    'stroke-linejoin': 'round',
+  }));
+
+  // 2. Neutral Wrist Alignment Axis (dashed guide through forearm -> wrist -> 3rd knuckle)
+  g.appendChild(createSvgEl('line', {
+    x1: wristX,
+    y1: forearmBottomY - 10,
+    x2: knuckles[3].x,
+    y2: knuckles[3].y,
+    stroke: theme.strokeBright,
+    'stroke-width': 1.4,
+    'stroke-dasharray': '4 4',
+    opacity: 0.75,
+  }));
+
+  // Wrist pivot indicator ring
+  g.appendChild(createSvgEl('ellipse', {
+    cx: wristX,
+    cy: wristY,
+    rx: wristHalfW - 4,
+    ry: 8,
+    fill: 'none',
+    stroke: theme.strokeBright,
+    'stroke-width': 1.2,
+    'stroke-dasharray': '3 3',
+    opacity: 0.7,
+  }));
+
+  // Hand label pill on back of palm
+  const pillY = (knuckleY + wristY) / 2 + 2;
+  g.appendChild(createSvgEl('rect', {
+    x: wristX - 24,
+    y: pillY - 10,
+    width: 48,
+    height: 20,
+    rx: 10,
+    fill: theme.badgeBg,
+    stroke: theme.strokeBright,
+    'stroke-width': 1,
+    opacity: 0.92,
+  }));
+  const handTxt = createSvgEl('text', {
+    x: wristX,
+    y: pillY + 4,
+    'text-anchor': 'middle',
+    fill: '#ffffff',
+    'font-size': 10.5,
+    'font-weight': 700,
+    'letter-spacing': '0.06em',
+  });
+  handTxt.textContent = hand === 'right' ? 'RIGHT' : 'LEFT';
+  g.appendChild(handTxt);
+
+  // Inward-shift vector arrow if depthMode === 'inward'
+  if (technique.depthMode === 'inward') {
+    const arrowX = wristX + dir * (wristHalfW + 22);
+    const arrowGroup = createSvgEl('g', { opacity: 0.9 });
+    arrowGroup.appendChild(createSvgEl('line', {
+      x1: arrowX,
+      y1: wristY + 12,
+      x2: arrowX,
+      y2: wristY - 22,
+      stroke: theme.strokeBright,
+      'stroke-width': 2,
+    }));
+    arrowGroup.appendChild(createSvgEl('polygon', {
+      points: `${arrowX},${wristY - 28} ${arrowX - 5},${wristY - 19} ${arrowX + 5},${wristY - 19}`,
+      fill: theme.strokeBright,
+    }));
+    const shiftLbl = createSvgEl('text', {
+      x: arrowX + (dir > 0 ? 8 : -8),
+      y: wristY - 3,
+      'text-anchor': dir > 0 ? 'start' : 'end',
+      fill: theme.strokeBright,
+      'font-size': 9.5,
+      'font-weight': 600,
+    });
+    shiftLbl.textContent = 'Shift in';
+    arrowGroup.appendChild(shiftLbl);
+    g.appendChild(arrowGroup);
+  }
+
+  // Rotational roll arc if reachCategory === 'extended'
+  if (technique.reachCategory === 'extended') {
+    const arcY = wristY + 24;
+    const x1 = wristX - 28;
+    const x2 = wristX + 28;
+    g.appendChild(createSvgEl('path', {
+      d: `M ${x1} ${arcY} Q ${wristX} ${arcY - 14} ${x2} ${arcY}`,
+      fill: 'none',
+      stroke: theme.strokeBright,
+      'stroke-width': 2,
+      'stroke-dasharray': '3 2',
+    }));
+    g.appendChild(createSvgEl('polygon', {
+      points: `${x2 + 4},${arcY + 1} ${x2 - 4},${arcY - 4} ${x2 - 3},${arcY + 4}`,
+      fill: theme.strokeBright,
+    }));
+    const rollLbl = createSvgEl('text', {
+      x: wristX,
+      y: arcY + 14,
+      'text-anchor': 'middle',
+      fill: theme.strokeBright,
+      'font-size': 9.5,
+      'font-weight': 600,
+    });
+    rollLbl.textContent = 'Roll wrist smoothly';
+    g.appendChild(rollLbl);
+  }
+
+  // 3. Render all 5 fingers (inactive resting fingers first, then active pressed fingers on top)
+  const fingerOrder = [1, 2, 3, 4, 5];
+
+  // Resting fingers (subtle curled shadows so anatomy reads naturally)
+  fingerOrder.forEach(f => {
+    if (activeFingers.has(f)) return;
+    const kn = knuckles[f];
+    const restLen = f === 1 ? 26 : f === 5 ? 34 : f === 3 ? 48 : 42;
+    const tipX = kn.x + (f === 1 ? -dir * 10 : 0);
+    const tipY = kn.y - restLen;
+    const fWidth = f === 1 ? 13 : f === 5 ? 9.5 : 11;
+
+    g.appendChild(createSvgEl('line', {
+      x1: kn.x,
+      y1: kn.y,
+      x2: tipX,
+      y2: tipY,
+      stroke: theme.fillSoft,
+      'stroke-width': fWidth,
+      'stroke-linecap': 'round',
+    }));
+    g.appendChild(createSvgEl('line', {
+      x1: kn.x,
+      y1: kn.y,
+      x2: tipX,
+      y2: tipY,
+      stroke: theme.stroke,
+      'stroke-width': 1,
+      'stroke-dasharray': '2 3',
+      'stroke-linecap': 'round',
+      opacity: 0.38,
+    }));
+  });
+
+  // Active pressed fingers
+  fingerOrder.forEach(f => {
+    const target = activeFingers.get(f);
+    if (!target) return;
+    const kn = knuckles[f];
+    const fWidth = f === 1 ? 14 : f === 5 ? 10.5 : 12;
+
+    // Slight gentle curve from knuckle to fingertip
+    const midX = (kn.x + target.x) / 2 + (f === 1 ? -dir * 6 : 0);
+    const midY = (kn.y + target.y) / 2;
+
+    // Outer finger body
+    g.appendChild(createSvgEl('path', {
+      d: `M ${kn.x} ${kn.y} Q ${midX} ${midY} ${target.x} ${target.y}`,
+      fill: 'none',
+      stroke: theme.fill,
+      'stroke-width': fWidth + 3,
+      'stroke-linecap': 'round',
+    }));
+    // Crisp finger outline/bone guide
+    g.appendChild(createSvgEl('path', {
+      d: `M ${kn.x} ${kn.y} Q ${midX} ${midY} ${target.x} ${target.y}`,
+      fill: 'none',
+      stroke: theme.strokeBright,
+      'stroke-width': 2.2,
+      'stroke-linecap': 'round',
+      opacity: 0.9,
+    }));
+
+    // Knuckle (MCP) joint dot
+    g.appendChild(createSvgEl('circle', {
+      cx: kn.x,
+      cy: kn.y,
+      r: 3.5,
+      fill: theme.strokeBright,
+      opacity: 0.85,
+    }));
+
+    // Fingertip contact badge with finger number (1-5)
+    g.appendChild(createSvgEl('circle', {
+      cx: target.x,
+      cy: target.y,
+      r: target.key.isBlack ? 10 : 11.2,
+      fill: theme.badgeBg,
+      stroke: theme.badgeBorder,
+      'stroke-width': 2,
+      filter: 'url(#keyBadgeShadow)',
+    }));
+    const numTxt = createSvgEl('text', {
+      x: target.x,
+      y: target.y + 4,
+      'text-anchor': 'middle',
+      fill: '#ffffff',
+      'font-size': target.key.isBlack ? 11 : 12,
+      'font-weight': 800,
+    });
+    numTxt.textContent = String(f);
+    g.appendChild(numTxt);
+  });
+
+  // Span bracket above the keyboard keys
+  if (notes.length > 1) {
+    const bracketY = 16;
+    g.appendChild(createSvgEl('path', {
+      d: `M ${minX} ${bracketY + 6} L ${minX} ${bracketY} L ${maxX} ${bracketY} L ${maxX} ${bracketY + 6}`,
+      fill: 'none',
+      stroke: theme.strokeBright,
+      'stroke-width': 1.5,
+      opacity: 0.85,
+    }));
+    const spanTxt = createSvgEl('text', {
+      x: centerX,
+      y: bracketY - 4,
+      'text-anchor': 'middle',
+      fill: theme.strokeBright,
+      'font-size': 10.5,
+      'font-weight': 700,
+    });
+    spanTxt.textContent = `${theme.label} · ${technique.spanLabel}`;
+    g.appendChild(spanTxt);
+  }
+
+  return g;
+}
+
+function renderPianoKeyboard(container, voicing, options = {}) {
+  const {
+    showHands = true,
+    showDegrees = true,
+    zoomMode = 'auto', // 'auto' | 'focus' | 'full'
+    onKeyClick = null,
+  } = options;
+
+  container.innerHTML = '';
+
+  // Compute responsive viewBox: on narrow screens (iPhone) or 'focus' mode,
+  // frame tightly around the active voicing with generous margin so keys & finger numbers stay large & legible.
+  const containerW = container.clientWidth || window.innerWidth || 1000;
+  const shouldFocus = zoomMode === 'focus' || (zoomMode === 'auto' && containerW < 760);
+
+  let vbX = 0;
+  let vbW = LAYOUT.totalWidth;
+
+  if (shouldFocus && voicing && voicing.allNotes && voicing.allNotes.length > 0) {
+    let minKeyX = Infinity;
+    let maxKeyX = -Infinity;
+    voicing.allNotes.forEach(n => {
+      const k = LAYOUT.byMidi.get(n.midi);
+      if (!k) return;
+      if (k.x < minKeyX) minKeyX = k.x;
+      if (k.x + k.w > maxKeyX) maxKeyX = k.x + k.w;
+    });
+    if (minKeyX < Infinity) {
+      const activeW = maxKeyX - minKeyX;
+      // Show at least ~14 white keys (560px) on single-hand phone view, or wider for two-hand voicings
+      const minWindow = containerW < 500 ? 520 : 660;
+      const pad = containerW < 500 ? 96 : 120;
+      vbW = Math.min(LAYOUT.totalWidth, Math.max(minWindow, activeW + pad * 2));
+      const midX = (minKeyX + maxKeyX) / 2;
+      vbX = Math.max(0, Math.min(LAYOUT.totalWidth - vbW, midX - vbW / 2));
+    }
+  }
+
+  const svg = createSvgEl('svg', {
+    viewBox: `${vbX.toFixed(1)} 0 ${vbW.toFixed(1)} ${SVG_H}`,
+    width: vbW.toFixed(1),
+    height: SVG_H,
+    class: 'piano-svg',
+    style: `aspect-ratio: ${vbW.toFixed(1)} / ${SVG_H};`,
+    role: 'img',
+    'aria-label': 'Interactive piano keyboard with fingerings and hand positioning',
+  });
+
+  // Defs for realistic gradients & drop shadows
+  const defs = createSvgEl('defs');
+  defs.innerHTML = `
+    <linearGradient id="whiteKeyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f7f5f0"/>
+      <stop offset="82%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#e5e0d5"/>
+    </linearGradient>
+    <linearGradient id="blackKeyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2c2e33"/>
+      <stop offset="75%" stop-color="#141518"/>
+      <stop offset="100%" stop-color="#090a0c"/>
+    </linearGradient>
+    <linearGradient id="rhWhiteActive" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+    <linearGradient id="lhWhiteActive" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <linearGradient id="rhBlackActive" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7dd3fc"/>
+      <stop offset="100%" stop-color="#0369a1"/>
+    </linearGradient>
+    <linearGradient id="lhBlackActive" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fde68a"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+    <filter id="keyBadgeShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#000000" flood-opacity="0.45"/>
+    </filter>
+  `;
+  svg.appendChild(defs);
+
+  // Subtle piano fallboard / felt strip behind keys
+  svg.appendChild(createSvgEl('rect', {
+    x: 0,
+    y: KEY_TOP - 5,
+    width: LAYOUT.totalWidth,
+    height: 7,
+    fill: '#7f1d1d',
+    opacity: 0.85,
+  }));
+
+  // Map active notes by MIDI
+  const activeByMidi = new Map();
+  if (voicing && voicing.allNotes) {
+    voicing.allNotes.forEach(n => activeByMidi.set(n.midi, n));
+  }
+
+  // 1. Render White Keys
+  const whiteGroup = createSvgEl('g', { class: 'keys-white' });
+  LAYOUT.whites.forEach(k => {
+    const active = activeByMidi.get(k.midi);
+    const keyG = createSvgEl('g', {
+      class: `piano-key white-key ${active ? 'is-active hand-' + active.hand : ''}`,
+      'data-midi': k.midi,
+    });
+
+    const fill = active
+      ? active.hand === 'right' ? 'url(#rhWhiteActive)' : 'url(#lhWhiteActive)'
+      : 'url(#whiteKeyGrad)';
+
+    keyG.appendChild(createSvgEl('rect', {
+      x: k.x + 0.75,
+      y: k.y,
+      width: k.w - 1.5,
+      height: k.h,
+      rx: 4,
+      ry: 4,
+      fill,
+      stroke: active ? (active.hand === 'right' ? '#7dd3fc' : '#fde68a') : '#b8b2a6',
+      'stroke-width': active ? 1.5 : 1,
+    }));
+
+    // Middle C subtle indicator dot (when inactive, so it never overlaps active note label)
+    if (k.midi === 60 && !active) {
+      keyG.appendChild(createSvgEl('circle', {
+        cx: k.cx,
+        cy: k.y + k.h - 8,
+        r: 2.5,
+        fill: '#94a3b8',
+      }));
+    }
+
+    // Octave C labels
+    if (k.midi % 12 === 0 && !active) {
+      const cLbl = createSvgEl('text', {
+        x: k.cx,
+        y: k.y + k.h - 18,
+        'text-anchor': 'middle',
+        fill: '#78716c',
+        'font-size': 10,
+        'font-weight': 600,
+      });
+      cLbl.textContent = `C${Math.floor(k.midi / 12) - 1}`;
+      keyG.appendChild(cLbl);
+    }
+
+    // Active note label + degree (placed neatly near top of lower white area or bottom)
+    if (active) {
+      const noteTxt = createSvgEl('text', {
+        x: k.cx,
+        y: showHands ? k.y + k.h - 7 : k.y + k.h - 28,
+        'text-anchor': 'middle',
+        fill: '#ffffff',
+        'font-size': 11,
+        'font-weight': 700,
+      });
+      noteTxt.textContent = active.pitchClass;
+      keyG.appendChild(noteTxt);
+
+      if (showDegrees && active.degree) {
+        const degTxt = createSvgEl('text', {
+          x: k.cx,
+          y: k.y + BLACK_H + 12,
+          'text-anchor': 'middle',
+          fill: 'rgba(255,255,255,0.92)',
+          'font-size': 9.5,
+          'font-weight': 700,
+        });
+        degTxt.textContent = active.degree;
+        keyG.appendChild(degTxt);
+      }
+
+      // If hands overlay is hidden, show finger badge directly on the key
+      if (!showHands) {
+        const theme = HAND_THEME[active.hand];
+        keyG.appendChild(createSvgEl('circle', {
+          cx: k.cx,
+          cy: k.y + k.h - 52,
+          r: 12,
+          fill: theme.badgeBg,
+          stroke: theme.badgeBorder,
+          'stroke-width': 2,
+        }));
+        const fTxt = createSvgEl('text', {
+          x: k.cx,
+          y: k.y + k.h - 48,
+          'text-anchor': 'middle',
+          fill: '#ffffff',
+          'font-size': 12,
+          'font-weight': 800,
+        });
+        fTxt.textContent = String(active.finger);
+        keyG.appendChild(fTxt);
+      }
+    }
+
+    if (onKeyClick) {
+      keyG.style.cursor = 'pointer';
+      keyG.addEventListener('click', () => onKeyClick(k.midi, keyG));
+    }
+
+    whiteGroup.appendChild(keyG);
+  });
+  svg.appendChild(whiteGroup);
+
+  // 2. Render Black Keys
+  const blackGroup = createSvgEl('g', { class: 'keys-black' });
+  LAYOUT.blacks.forEach(k => {
+    const active = activeByMidi.get(k.midi);
+    const keyG = createSvgEl('g', {
+      class: `piano-key black-key ${active ? 'is-active hand-' + active.hand : ''}`,
+      'data-midi': k.midi,
+    });
+
+    const fill = active
+      ? active.hand === 'right' ? 'url(#rhBlackActive)' : 'url(#lhBlackActive)'
+      : 'url(#blackKeyGrad)';
+
+    keyG.appendChild(createSvgEl('rect', {
+      x: k.x,
+      y: k.y,
+      width: k.w,
+      height: k.h,
+      rx: 3,
+      ry: 3,
+      fill,
+      stroke: active ? (active.hand === 'right' ? '#bae6fd' : '#fde68a') : '#000000',
+      'stroke-width': active ? 1.5 : 1,
+    }));
+
+    // Subtle specular highlight strip on top of black key
+    keyG.appendChild(createSvgEl('rect', {
+      x: k.x + 3,
+      y: k.y + 4,
+      width: k.w - 6,
+      height: k.h - 18,
+      rx: 2,
+      fill: 'rgba(255,255,255,0.06)',
+      'pointer-events': 'none',
+    }));
+
+    if (active) {
+      const noteTxt = createSvgEl('text', {
+        x: k.cx,
+        y: k.y + 24,
+        'text-anchor': 'middle',
+        fill: '#ffffff',
+        'font-size': 9.5,
+        'font-weight': 700,
+      });
+      noteTxt.textContent = active.pitchClass;
+      keyG.appendChild(noteTxt);
+
+      if (showDegrees && active.degree) {
+        const degTxt = createSvgEl('text', {
+          x: k.cx,
+          y: k.y + 40,
+          'text-anchor': 'middle',
+          fill: 'rgba(255,255,255,0.9)',
+          'font-size': 9,
+          'font-weight': 700,
+        });
+        degTxt.textContent = active.degree;
+        keyG.appendChild(degTxt);
+      }
+
+      if (!showHands) {
+        const theme = HAND_THEME[active.hand];
+        keyG.appendChild(createSvgEl('circle', {
+          cx: k.cx,
+          cy: k.y + k.h - 20,
+          r: 10,
+          fill: theme.badgeBg,
+          stroke: theme.badgeBorder,
+          'stroke-width': 1.8,
+        }));
+        const fTxt = createSvgEl('text', {
+          x: k.cx,
+          y: k.y + k.h - 16,
+          'text-anchor': 'middle',
+          fill: '#ffffff',
+          'font-size': 11,
+          'font-weight': 800,
+        });
+        fTxt.textContent = String(active.finger);
+        keyG.appendChild(fTxt);
+      }
+    }
+
+    if (onKeyClick) {
+      keyG.style.cursor = 'pointer';
+      keyG.addEventListener('click', () => onKeyClick(k.midi, keyG));
+    }
+
+    blackGroup.appendChild(keyG);
+  });
+  svg.appendChild(blackGroup);
+
+  // 3. Render Anatomical Top-Down Hand Overlays
+  if (showHands && voicing) {
+    const overlayGroup = createSvgEl('g', {
+      class: 'hands-layer',
+      'pointer-events': 'none',
+    });
+    if (voicing.left) overlayGroup.appendChild(buildHandOverlay(voicing.left));
+    if (voicing.right) overlayGroup.appendChild(buildHandOverlay(voicing.right));
+    svg.appendChild(overlayGroup);
+  }
+
+  container.appendChild(svg);
+}
+
+function pulseKeyVisual(container, midi) {
+  const el = container.querySelector(`.piano-key[data-midi="${midi}"]`);
+  if (!el) return;
+  el.classList.remove('is-pulsing');
+  // Force reflow
+  void el.getBoundingClientRect();
+  el.classList.add('is-pulsing');
+  setTimeout(() => el.classList.remove('is-pulsing'), 340);
+}
+
+// ============================================================================
+// Side-Profile Wrist, Knuckle Arch & Forearm Posture Visualizer
+// ============================================================================
+
+function renderPostureDiagram(container, technique, compareMode = 'proper') {
+  if (!technique) {
+    container.innerHTML = '';
+    return;
+  }
+
+  const isProper = compareMode === 'proper';
+  const isRight = technique.hand === 'right';
+  const accent = isProper
+    ? (isRight ? '#38bdf8' : '#f59e0b')
+    : '#f43f5e';
+  const accentSoft = isProper
+    ? (isRight ? 'rgba(56, 189, 248, 0.18)' : 'rgba(245, 158, 11, 0.18)')
+    : 'rgba(244, 63, 94, 0.18)';
+  const statusColor = isProper ? '#34d399' : '#fb7185';
+
+  // Side-profile geometry (Piano keys on LEFT, Pianist's forearm extending to RIGHT)
+  // Keybed top surface at y = 174
+  const keySurfaceY = 174;
+
+  // Compute dynamic horizontal shift (leftward = deeper toward fallboard)
+  const shiftX = isProper
+    ? (technique.depthMode === 'inward' ? -36 : technique.depthMode === 'balanced' ? -14 : 0)
+    : 14; // Mistake: staying too far back on the edge of keys!
+
+  // Key contact point
+  const playBlack = technique.depthMode === 'inward' || technique.depthMode === 'balanced';
+  const tipX = isProper
+    ? (playBlack ? 156 : 196)
+    : (playBlack ? 168 : 206);
+  const tipY = playBlack ? 150 : 172;
+
+  // Knuckle bridge (MCP) & Wrist coordinates
+  let dipX, dipY, pipX, pipY, mcpX, mcpY, wristX, wristY, forearmX, forearmY;
+
+  if (isProper) {
+    const isWide = technique.reachCategory === 'wide' || technique.reachCategory === 'extended';
+    dipX = tipX + 12;
+    dipY = tipY - (isWide ? 18 : 24);
+    pipX = tipX + (isWide ? 42 : 34);
+    pipY = tipY - (isWide ? 42 : 52);
+    mcpX = 282 + shiftX;
+    mcpY = isWide ? 112 : 104;
+    wristX = 368 + shiftX;
+    wristY = technique.wristHeight === 'buoyant' ? 124 : 132;
+    forearmX = 528;
+    forearmY = wristY + 6;
+  } else {
+    // Mistake: collapsed wrist below keybed + buckled fingertip or flat knuckle bridge
+    dipX = tipX + 20;
+    dipY = tipY - 6; // collapsed/buckled nail joint!
+    pipX = tipX + 52;
+    pipY = tipY - 22;
+    mcpX = 304;
+    mcpY = 136; // flat collapsed knuckle bridge!
+    wristX = 382;
+    wristY = 186; // dropped wrist BELOW keybed!
+    forearmX = 528;
+    forearmY = 166;
+  }
+
+  // Build fleshy upper and lower contour of forearm -> hand -> finger
+  const topContour = `
+    M ${forearmX} ${forearmY - 24}
+    C 455 ${forearmY - 22}, ${wristX + 32} ${wristY - 18}, ${wristX} ${wristY - 16}
+    C ${wristX - 30} ${wristY - 16}, ${mcpX + 28} ${mcpY - 16}, ${mcpX} ${mcpY - 10}
+    C ${mcpX - 24} ${mcpY - 6}, ${pipX + 10} ${pipY - 10}, ${pipX} ${pipY - 7}
+    C ${pipX - 14} ${pipY - 2}, ${dipX + 4} ${dipY - 6}, ${dipX} ${dipY - 4}
+    C ${dipX - 8} ${dipY + 4}, ${tipX - 6} ${tipY - 10}, ${tipX} ${tipY}
+  `;
+
+  const bottomContour = `
+    C ${tipX + 10} ${tipY + 2}, ${dipX + 10} ${dipY + 12}, ${pipX + 6} ${pipY + 12}
+    C ${pipX + 22} ${pipY + 14}, ${mcpX - 16} ${mcpY + 24}, ${mcpX + 8} ${mcpY + 26}
+    C ${mcpX + 36} ${mcpY + 28}, ${wristX - 24} ${wristY + 18}, ${wristX} ${wristY + 16}
+    C ${wristX + 34} ${wristY + 16}, 455 ${forearmY + 22}, ${forearmX} ${forearmY + 24}
+  `;
+
+  // Secondary thumb silhouette (curved gently beneath/alongside)
+  const thumbTipX = isProper ? (technique.thumbOnBlack ? 168 : 226 + shiftX * 0.4) : 244;
+  const thumbTipY = isProper ? (technique.thumbOnBlack ? 152 : 172) : 186;
+  const thumbPath = `M ${wristX - 26} ${wristY + 12} Q ${mcpX - 6} ${mcpY + 38} ${thumbTipX} ${thumbTipY}`;
+
+  const mistakeHeadline = technique.thumbOnBlack || technique.pinkyOnBlack
+    ? 'Dropped Wrist & Reaching Back'
+    : technique.reachCategory === 'wide' || technique.reachCategory === 'extended'
+      ? 'Locked Arch & Sunken Wrist'
+      : 'Collapsed Wrist & Buckled Joint';
+
+  const properHeadline = technique.depthMode === 'inward'
+    ? 'Inward Shift · Level Buoyant Wrist'
+    : technique.depthMode === 'balanced'
+      ? 'Natural Topography · Domed Bridge'
+      : 'Neutral Wrist · Firm C-Curve Arch';
+
+  container.innerHTML = `
+    <svg viewBox="0 0 540 242" width="540" height="242" style="aspect-ratio: 540 / 242;" class="posture-svg" role="img" aria-label="Side profile wrist and hand posture diagram">
+      <defs>
+        <linearGradient id="armGrad-${compareMode}" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="${accent}" stop-opacity="0.34"/>
+          <stop offset="100%" stop-color="${accent}" stop-opacity="0.10"/>
+        </linearGradient>
+        <marker id="arrow-${compareMode}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 8 5 L 0 9 z" fill="${statusColor}"/>
+        </marker>
+      </defs>
+
+      <!-- Subtle grid backdrop -->
+      <rect x="0" y="0" width="540" height="242" rx="12" fill="rgba(15, 23, 42, 0.55)"/>
+
+      <!-- Piano Case / Fallboard (left side) -->
+      <rect x="18" y="64" width="38" height="148" rx="4" fill="#1e222b" stroke="#334155" stroke-width="1.2"/>
+      <text x="37" y="142" text-anchor="middle" fill="#64748b" font-size="9" font-weight="700" transform="rotate(-90 37 142)" letter-spacing="1.2">FALLBOARD</text>
+
+      <!-- Piano Keybed Base -->
+      <rect x="56" y="196" width="214" height="16" rx="3" fill="#1e222b" stroke="#334155" stroke-width="1"/>
+
+      <!-- White Key Cross-Section -->
+      <rect x="56" y="${keySurfaceY}" width="194" height="22" rx="3" fill="#f1eee8" stroke="#cbd5e1" stroke-width="1"/>
+      <!-- Black Key Cross-Section -->
+      <path d="M 56 150 L 174 150 L 180 174 L 56 174 Z" fill="#17191f" stroke="#475569" stroke-width="1"/>
+      <text x="112" y="165" text-anchor="middle" fill="#94a3b8" font-size="9" font-weight="600">BLACK KEY</text>
+      <text x="214" y="188" text-anchor="middle" fill="#475569" font-size="9" font-weight="700">WHITE KEY</text>
+
+      <!-- Neutral Wrist Reference Plane -->
+      <line x1="56" y1="132" x2="520" y2="132" stroke="#64748b" stroke-width="1" stroke-dasharray="5 5" opacity="0.55"/>
+      <text x="516" y="126" text-anchor="end" fill="#64748b" font-size="9" font-weight="600">NEUTRAL WRIST AXIS</text>
+
+      <!-- Keybed Floor Reference Line -->
+      <line x1="252" y1="${keySurfaceY}" x2="520" y2="${keySurfaceY}" stroke="#475569" stroke-width="1" stroke-dasharray="3 4" opacity="0.45"/>
+
+      <!-- Thumb / Outer finger secondary hint -->
+      <path d="${thumbPath}" fill="none" stroke="${accent}" stroke-width="7" stroke-linecap="round" opacity="0.22"/>
+      <path d="${thumbPath}" fill="none" stroke="${accent}" stroke-width="1.4" stroke-dasharray="3 3" opacity="0.65"/>
+
+      <!-- Forearm + Hand + Finger Side Profile Silhouette -->
+      <path d="${topContour} ${bottomContour} Z" fill="url(#armGrad-${compareMode})" stroke="${accent}" stroke-width="2.2" stroke-linejoin="round"/>
+
+      <!-- Skeletal Biomechanical Axis Overlay (Forearm -> Wrist -> MCP -> PIP -> DIP -> Tip) -->
+      <polyline
+        points="${forearmX - 18},${forearmY} ${wristX},${wristY} ${mcpX},${mcpY} ${pipX},${pipY} ${dipX},${dipY} ${tipX},${tipY}"
+        fill="none"
+        stroke="${statusColor}"
+        stroke-width="2"
+        stroke-dasharray="${isProper ? 'none' : '4 3'}"
+        opacity="0.92"
+      />
+
+      <!-- Joint Nodes -->
+      <circle cx="${wristX}" cy="${wristY}" r="5.5" fill="#0f172a" stroke="${statusColor}" stroke-width="2.2"/>
+      <circle cx="${mcpX}" cy="${mcpY}" r="5" fill="#0f172a" stroke="${statusColor}" stroke-width="2.2"/>
+      <circle cx="${pipX}" cy="${pipY}" r="3.5" fill="${statusColor}"/>
+      <circle cx="${dipX}" cy="${dipY}" r="3.5" fill="${statusColor}"/>
+      <circle cx="${tipX}" cy="${tipY}" r="4.5" fill="${statusColor}"/>
+
+      <!-- Arm Weight Transfer Arrow (Proper) OR Strain Warning Indicator (Mistake) -->
+      ${isProper ? `
+        <line x1="${mcpX}" y1="${mcpY - 38}" x2="${mcpX}" y2="${mcpY - 14}" stroke="${statusColor}" stroke-width="2" marker-end="url(#arrow-proper)"/>
+        <text x="${mcpX}" y="${mcpY - 44}" text-anchor="middle" fill="${statusColor}" font-size="9.5" font-weight="700">ARM WEIGHT</text>
+
+        ${technique.depthMode === 'inward' ? `
+          <line x1="${wristX + 26}" y1="${wristY - 34}" x2="${wristX - 14}" y2="${wristY - 34}" stroke="${accent}" stroke-width="2" marker-end="url(#arrow-proper)"/>
+          <text x="${wristX + 6}" y="${wristY - 41}" text-anchor="middle" fill="${accent}" font-size="9" font-weight="700">SHIFT IN ~2.5cm</text>
+        ` : ''}
+      ` : `
+        <circle cx="${wristX}" cy="${wristY}" r="14" fill="rgba(244, 63, 94, 0.22)" stroke="#fb7185" stroke-width="1.5" stroke-dasharray="3 2"/>
+        <text x="${wristX}" y="${wristY + 26}" text-anchor="middle" fill="#fb7185" font-size="9.5" font-weight="700">DROPPED WRIST (STRAIN)</text>
+        <line x1="${dipX}" y1="${dipY - 28}" x2="${dipX}" y2="${dipY - 6}" stroke="#fb7185" stroke-width="1.2" stroke-dasharray="2 2"/>
+        <text x="${dipX}" y="${dipY - 33}" text-anchor="middle" fill="#fb7185" font-size="9" font-weight="700">BUCKLED JOINT</text>
+      `}
+
+      <!-- Joint Callout Labels -->
+      <text x="${mcpX}" y="${mcpY + 20}" text-anchor="middle" fill="#e2e8f0" font-size="9" font-weight="700">MCP Bridge</text>
+      ${isProper ? `<text x="${wristX}" y="${wristY + 27}" text-anchor="middle" fill="#e2e8f0" font-size="9" font-weight="700">Supple Wrist</text>` : ''}
+
+      <!-- Status Banner Pill (Top Left) -->
+      <rect x="66" y="14" width="248" height="26" rx="13" fill="${accentSoft}" stroke="${statusColor}" stroke-width="1"/>
+      <circle cx="81" cy="27" r="4" fill="${statusColor}"/>
+      <text x="92" y="30.5" fill="#f8fafc" font-size="10.5" font-weight="700">${isProper ? properHeadline : mistakeHeadline}</text>
+    </svg>
+  `;
+}
+
+// ============================================================================
+// Piano Chord Studio — Application State & UI Controller
+// ============================================================================
+
+
+
+
+const state = {
+  chordInput: 'Cmaj7',
+  parsedChord: parseChordInput('Cmaj7'),
+  handMode: 'right',      // 'left' | 'right' | 'both'
+  voicingIndex: 0,        // 0..4
+  voicings: [],
+  showHands: true,
+  zoomMode: 'auto',       // 'auto' | 'focus' | 'full'
+  postureCompare: 'proper', // 'proper' | 'mistake'
+  postureHandTab: 'right',  // used when handMode === 'both'
+  pickerOpen: false,
+};
+
+const els = {};
+
+function cacheElements() {
+  els.chordInput = document.getElementById('chordInput');
+  els.chordStatus = document.getElementById('chordStatus');
+  els.handBtns = document.querySelectorAll('.seg-btn[data-hand]');
+  els.pickerToggle = document.getElementById('pickerToggle');
+  els.pickerDrawer = document.getElementById('pickerDrawer');
+  els.rootPickerRow = document.getElementById('rootPickerRow');
+  els.qualityPickerRow = document.getElementById('qualityPickerRow');
+  els.quickChordsRow = document.getElementById('quickChordsRow');
+
+  els.prevVoicingBtn = document.getElementById('prevVoicingBtn');
+  els.nextVoicingBtn = document.getElementById('nextVoicingBtn');
+  els.voicingCounter = document.getElementById('voicingCounter');
+  els.voicingPills = document.getElementById('voicingPills');
+
+  els.chordSymbol = document.getElementById('chordSymbol');
+  els.voicingBadge = document.getElementById('voicingBadge');
+  els.styleBadge = document.getElementById('styleBadge');
+  els.voicingDesc = document.getElementById('voicingDesc');
+
+  els.playChordBtn = document.getElementById('playChordBtn');
+  els.arpeggiateBtn = document.getElementById('arpeggiateBtn');
+  els.toggleHandsBtn = document.getElementById('toggleHandsBtn');
+  els.toggleZoomBtn = document.getElementById('toggleZoomBtn');
+
+  els.pianoViewport = document.getElementById('pianoViewport');
+  els.fingerBreakdown = document.getElementById('fingerBreakdown');
+
+  els.postureHandTabs = document.getElementById('postureHandTabs');
+  els.postureCompareTabs = document.getElementById('postureCompareTabs');
+  els.postureDiagram = document.getElementById('postureDiagram');
+  els.telemetryGrid = document.getElementById('telemetryGrid');
+
+  els.techniqueHandLabel = document.getElementById('techniqueHandLabel');
+  els.cueList = document.getElementById('cueList');
+  els.mistakesList = document.getElementById('mistakesList');
+}
+
+function recomputeVoicings() {
+  if (!state.parsedChord) return;
+  state.voicings = generateFiveVoicings(state.parsedChord, state.handMode);
+  if (state.voicingIndex >= state.voicings.length) state.voicingIndex = 0;
+  if (state.handMode === 'left') state.postureHandTab = 'left';
+  else if (state.handMode === 'right') state.postureHandTab = 'right';
+}
+
+function getActiveVoicing() {
+  return state.voicings[state.voicingIndex] || null;
+}
+
+function getActiveTechnique() {
+  const v = getActiveVoicing();
+  if (!v) return null;
+  if (state.handMode === 'both') {
+    return state.postureHandTab === 'left' ? v.left.technique : v.right.technique;
+  }
+  return state.handMode === 'left' ? v.left.technique : v.right.technique;
+}
+
+function renderQuickAndPicker() {
+  // Popular chord chips
+  els.quickChordsRow.innerHTML = `<span class="quick-label">Try:</span>`;
+  POPULAR_CHORDS.forEach(ch => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    const parsedChip = parseChordInput(ch);
+    const isActive = state.parsedChord && parsedChip &&
+      parsedChip.displayName === state.parsedChord.displayName;
+    btn.className = `chip-btn ${isActive ? 'active' : ''}`;
+    btn.textContent = formatPitchPretty(ch);
+    btn.addEventListener('click', () => selectChordString(ch, true));
+    els.quickChordsRow.appendChild(btn);
+  });
+
+  // Root picker
+  els.rootPickerRow.innerHTML = `<span class="picker-row-title">Root</span>`;
+  ROOTS_LIST.forEach(r => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    const isActive = state.parsedChord && state.parsedChord.rootName === r;
+    btn.className = `picker-btn ${isActive ? 'active' : ''}`;
+    btn.textContent = formatPitchPretty(r);
+    btn.addEventListener('click', () => {
+      const qualSym = state.parsedChord ? state.parsedChord.quality.symbol : '';
+      selectChordString(`${r}${qualSym}`, true);
+    });
+    els.rootPickerRow.appendChild(btn);
+  });
+
+  // Quality picker
+  els.qualityPickerRow.innerHTML = `<span class="picker-row-title">Quality</span>`;
+  CHORD_QUALITIES.forEach(q => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    const isActive = state.parsedChord && state.parsedChord.quality.id === q.id;
+    btn.className = `picker-btn ${isActive ? 'active' : ''}`;
+    btn.textContent = q.symbol || 'maj';
+    btn.title = q.name;
+    btn.addEventListener('click', () => {
+      const root = state.parsedChord ? state.parsedChord.rootName : 'C';
+      selectChordString(`${root}${q.symbol}`, true);
+    });
+    els.qualityPickerRow.appendChild(btn);
+  });
+}
+
+function shortVoicingLabel(name) {
+  const n = name.toLowerCase();
+  if (n.includes('1st inv')) return '1st Inv';
+  if (n.includes('2nd inv')) return '2nd Inv';
+  if (n.includes('3rd inv')) return '3rd Inv';
+  if (n.includes('type a')) return 'Type A';
+  if (n.includes('type b')) return 'Type B';
+  if (n.includes('quartal')) return 'Quartal';
+  if (n.includes('drop-2')) return 'Drop-2';
+  if (n.includes('cluster')) return 'Cluster';
+  if (n.includes('shell')) return 'Shell';
+  if (n.includes('octave') || n.includes('four-note')) return 'Octave';
+  if (n.includes('spread') || n.includes('open fifth')) return 'Spread';
+  if (n.includes('rooted compact')) return 'Rooted';
+  if (n.includes('guide-tone')) return 'Guide';
+  if (n.includes('ballad')) return 'Ballad';
+  if (n.includes('pop block')) return 'Pop';
+  if (n.includes('upper color')) return 'Upper';
+  if (n.includes('root')) return 'Root';
+  return name.split(' ')[0];
+}
+
+function renderVoicingNav() {
+  els.voicingCounter.textContent = `Voicing ${state.voicingIndex + 1} of 5`;
+  els.voicingPills.innerHTML = '';
+
+  state.voicings.forEach((v, idx) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    const isActive = idx === state.voicingIndex;
+    btn.className = `voicing-pill ${isActive ? 'active' : ''} ${state.handMode === 'left' ? 'hand-left' : ''}`;
+    btn.setAttribute('aria-pressed', String(isActive));
+    btn.innerHTML = `
+      <div class="voicing-pill-head">
+        <span class="voicing-num">${idx + 1}</span>
+        <span class="voicing-pill-name voicing-name-full">${v.name}</span>
+        <span class="voicing-pill-name voicing-name-short">${shortVoicingLabel(v.name)}</span>
+      </div>
+      <span class="voicing-pill-tag">${v.tag}</span>
+    `;
+    btn.addEventListener('click', () => {
+      state.voicingIndex = idx;
+      renderAll();
+      playCurrentChord('block');
+    });
+    els.voicingPills.appendChild(btn);
+  });
+}
+
+function renderStage() {
+  const v = getActiveVoicing();
+  if (!v || !state.parsedChord) return;
+
+  els.chordSymbol.textContent = state.parsedChord.displayName;
+  els.voicingBadge.textContent = `#${state.voicingIndex + 1} · ${v.name}`;
+  els.styleBadge.textContent = v.style;
+  els.voicingDesc.textContent = v.description;
+
+  els.toggleHandsBtn.classList.toggle('active', state.showHands);
+  els.toggleHandsBtn.textContent = state.showHands ? '✋ Hands: On' : '✋ Hands: Off';
+
+  const zoomLabels = { auto: '🔍 View: Auto', focus: '🔍 View: Zoomed', full: '🔍 View: Full' };
+  els.toggleZoomBtn.textContent = zoomLabels[state.zoomMode];
+  els.toggleZoomBtn.classList.toggle('active', state.zoomMode !== 'auto');
+
+  renderPianoKeyboard(els.pianoViewport, v, {
+    showHands: state.showHands,
+    showDegrees: true,
+    zoomMode: state.zoomMode,
+    onKeyClick: (midi) => {
+      audioEngine.playNote(midi, 0, 1.8, 0.78);
+      pulseKeyVisual(els.pianoViewport, midi);
+    },
+  });
+
+  // Finger-by-finger note strip
+  els.fingerBreakdown.innerHTML = '';
+  const renderHandStrip = (handData, handKey, title) => {
+    if (!handData) return;
+    const seq = handData.notes.map(n => n.finger).join(' – ');
+    const card = document.createElement('div');
+    card.className = `hand-notes-group ${handKey}`;
+    card.innerHTML = `
+      <div class="hand-notes-header ${handKey}">
+        <span>${title}</span>
+        <span class="fingering-sequence">Fingering: ${seq}</span>
+      </div>
+      <div class="note-pills-row"></div>
+    `;
+    const row = card.querySelector('.note-pills-row');
+    handData.notes.forEach(n => {
+      const pill = document.createElement('button');
+      pill.type = 'button';
+      pill.className = 'note-finger-pill';
+      pill.innerHTML = `
+        <span class="finger-circle ${handKey}">${n.finger}</span>
+        <span class="note-pill-text">${n.name}</span>
+        <span class="note-pill-deg">${n.degree}</span>
+      `;
+      pill.addEventListener('click', () => {
+        audioEngine.playNote(n.midi, 0, 1.7, 0.8);
+        pulseKeyVisual(els.pianoViewport, n.midi);
+      });
+      row.appendChild(pill);
+    });
+    els.fingerBreakdown.appendChild(card);
+  };
+
+  if (v.left) renderHandStrip(v.left, 'lh', 'Left Hand (Bottom → Top)');
+  if (v.right) renderHandStrip(v.right, 'rh', 'Right Hand (Bottom → Top)');
+}
+
+function renderErgonomics() {
+  const tech = getActiveTechnique();
+  if (!tech) return;
+
+  // Hand tab switcher (visible only when Both Hands is selected)
+  if (state.handMode === 'both') {
+    els.postureHandTabs.style.display = 'inline-flex';
+    els.postureHandTabs.innerHTML = `
+      <button type="button" class="mini-tab ${state.postureHandTab === 'left' ? 'active-lh' : ''}" data-ptab="left">Left Hand</button>
+      <button type="button" class="mini-tab ${state.postureHandTab === 'right' ? 'active-rh' : ''}" data-ptab="right">Right Hand</button>
+    `;
+    els.postureHandTabs.querySelectorAll('button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.postureHandTab = btn.dataset.ptab;
+        renderErgonomics();
+      });
+    });
+  } else {
+    els.postureHandTabs.style.display = 'none';
+  }
+
+  // Proper vs Mistake toggle buttons
+  els.postureCompareTabs.querySelectorAll('button').forEach(btn => {
+    const mode = btn.dataset.compare;
+    btn.classList.remove('active-good', 'active-bad');
+    if (mode === state.postureCompare) {
+      btn.classList.add(mode === 'proper' ? 'active-good' : 'active-bad');
+    }
+  });
+
+  // Side-profile SVG diagram
+  renderPostureDiagram(els.postureDiagram, tech, state.postureCompare);
+
+  // Telemetry grid
+  els.telemetryGrid.innerHTML = `
+    <div class="telemetry-box">
+      <span class="telemetry-label">Hand Span</span>
+      <span class="telemetry-value">${tech.spanLabel}</span>
+      <span class="telemetry-sub">${tech.reachLabel}</span>
+    </div>
+    <div class="telemetry-box">
+      <span class="telemetry-label">Keybed Depth</span>
+      <span class="telemetry-value">${tech.depthLabel}</span>
+      <span class="telemetry-sub">${tech.blackCount} black · ${tech.whiteCount} white</span>
+    </div>
+    <div class="telemetry-box">
+      <span class="telemetry-label">Wrist Posture</span>
+      <span class="telemetry-value">${tech.wristHeightLabel}</span>
+      <span class="telemetry-sub">${tech.wristAlignmentLabel}</span>
+    </div>
+    <div class="telemetry-box">
+      <span class="telemetry-label">Knuckle Bridge</span>
+      <span class="telemetry-value">${tech.knuckleLabel}</span>
+      <span class="telemetry-sub">${tech.comfortLevel}</span>
+    </div>
+  `;
+
+  // Coaching cues & mistakes
+  const handName = tech.hand === 'right' ? 'Right Hand' : 'Left Hand';
+  els.techniqueHandLabel.textContent = `${handName} Ergonomics & Forearm Mechanics`;
+
+  els.cueList.innerHTML = tech.cues.map(c => `
+    <div class="cue-item">
+      <div class="cue-item-title">${c.title}</div>
+      <p class="cue-item-text">${c.text}</p>
+    </div>
+  `).join('') + `
+    <div class="cue-item">
+      <div class="cue-item-title">Forearm Rotation & Balance</div>
+      <p class="cue-item-text">${tech.rotationCue} ${tech.knuckleDetail}</p>
+    </div>
+  `;
+
+  els.mistakesList.innerHTML = tech.mistakes.map(m => `<li>${m}</li>`).join('');
+}
+
+function renderAll() {
+  // Update hand buttons
+  els.handBtns.forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.hand === state.handMode);
+  });
+  els.pickerToggle.classList.toggle('active', state.pickerOpen);
+  els.pickerDrawer.classList.toggle('open', state.pickerOpen);
+
+  renderQuickAndPicker();
+  renderVoicingNav();
+  renderStage();
+  renderErgonomics();
+}
+
+function selectChordString(str, playAudio = false) {
+  state.chordInput = str;
+  els.chordInput.value = str;
+  const parsed = parseChordInput(str);
+  if (parsed) {
+    state.parsedChord = parsed;
+    state.voicingIndex = 0;
+    els.chordInput.classList.remove('is-invalid');
+    els.chordStatus.classList.remove('error');
+    els.chordStatus.textContent = parsed.fullName;
+    recomputeVoicings();
+    renderAll();
+    if (playAudio) playCurrentChord('block');
+  } else {
+    els.chordInput.classList.add('is-invalid');
+    els.chordStatus.classList.add('error');
+    els.chordStatus.textContent = 'Try Cmaj7, Dm7, G7…';
+  }
+}
+
+function playCurrentChord(mode = 'block') {
+  const v = getActiveVoicing();
+  if (!v) return;
+  const tech = getActiveTechnique();
+  const actualMode = mode === 'block' && tech && tech.reachCategory === 'extended' ? 'roll' : mode;
+  audioEngine.playChord(v.allNotes, actualMode, (midi) => {
+    pulseKeyVisual(els.pianoViewport, midi);
+  });
+}
+
+function stepVoicing(delta) {
+  state.voicingIndex = (state.voicingIndex + delta + 5) % 5;
+  renderAll();
+  playCurrentChord('block');
+}
+
+function bindEvents() {
+  // Live chord input parsing
+  els.chordInput.addEventListener('input', (e) => {
+    const val = e.target.value;
+    state.chordInput = val;
+    const parsed = parseChordInput(val);
+    if (parsed) {
+      state.parsedChord = parsed;
+      state.voicingIndex = 0;
+      els.chordInput.classList.remove('is-invalid');
+      els.chordStatus.classList.remove('error');
+      els.chordStatus.textContent = parsed.fullName;
+      recomputeVoicings();
+      renderAll();
+    } else {
+      els.chordInput.classList.add('is-invalid');
+      els.chordStatus.classList.add('error');
+      els.chordStatus.textContent = 'Unknown chord';
+    }
+  });
+
+  els.chordInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      els.chordInput.blur();
+      playCurrentChord('block');
+    }
+  });
+
+  // Hand selector
+  els.handBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.handMode = btn.dataset.hand;
+      recomputeVoicings();
+      renderAll();
+      playCurrentChord('block');
+    });
+  });
+
+  // Touch chord picker drawer
+  els.pickerToggle.addEventListener('click', () => {
+    state.pickerOpen = !state.pickerOpen;
+    els.pickerToggle.classList.toggle('active', state.pickerOpen);
+    els.pickerDrawer.classList.toggle('open', state.pickerOpen);
+  });
+
+  // Voicing Prev/Next
+  els.prevVoicingBtn.addEventListener('click', () => stepVoicing(-1));
+  els.nextVoicingBtn.addEventListener('click', () => stepVoicing(1));
+
+  // Audio controls
+  els.playChordBtn.addEventListener('click', () => playCurrentChord('block'));
+  els.arpeggiateBtn.addEventListener('click', () => playCurrentChord('arpeggio'));
+
+  // View toggles
+  els.toggleHandsBtn.addEventListener('click', () => {
+    state.showHands = !state.showHands;
+    renderStage();
+  });
+
+  els.toggleZoomBtn.addEventListener('click', () => {
+    const order = ['auto', 'focus', 'full'];
+    state.zoomMode = order[(order.indexOf(state.zoomMode) + 1) % order.length];
+    renderStage();
+  });
+
+  // Posture Proper vs Mistake
+  els.postureCompareTabs.querySelectorAll('button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.postureCompare = btn.dataset.compare;
+      renderErgonomics();
+    });
+  });
+
+  // Keyboard shortcuts (Mac / iPad with external keyboard)
+  window.addEventListener('keydown', (e) => {
+    if (document.activeElement === els.chordInput) return;
+    if (e.key >= '1' && e.key <= '5') {
+      state.voicingIndex = Number(e.key) - 1;
+      renderAll();
+      playCurrentChord('block');
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      stepVoicing(1);
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      stepVoicing(-1);
+    } else if (e.code === 'Space') {
+      e.preventDefault();
+      playCurrentChord('block');
+    }
+  });
+
+  // Re-evaluate auto-zoom viewBox cleanly on resize / iPhone rotation
+  let resizeTimer = null;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => renderStage(), 120);
+  });
+}
+
+function init() {
+  cacheElements();
+  els.chordInput.value = state.chordInput;
+  els.chordStatus.textContent = state.parsedChord.fullName;
+  recomputeVoicings();
+  bindEvents();
+  renderAll();
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', init);
+} else {
+  init();
+}
+
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  window.addEventListener('load', function() {
+    navigator.serviceWorker.register('./sw.js').catch(function() {});
+  });
+}
+
+})();
+  </script>
+</body>
+</html>
