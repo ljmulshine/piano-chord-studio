@@ -11,8 +11,8 @@ const WHITE_W = 40;
 const WHITE_H = 204;
 const BLACK_W = 24;
 const BLACK_H = 124;
-const KEY_TOP = 26;
-const SVG_H = 376;
+const KEY_TOP = 44;
+const SVG_H = 394;
 
 // Precompute layout for C2..C6
 function buildKeyLayout() {
@@ -398,11 +398,11 @@ function buildHandOverlay(handData) {
     g.appendChild(numTxt);
   });
 
-  // Span bracket above the keyboard keys
+  // Span bracket above the keyboard keys (Track 1: leaves Track 2 clear for Middle C badge)
   if (notes.length > 1) {
-    const bracketY = 16;
+    const bracketY = 14;
     g.appendChild(createSvgEl('path', {
-      d: `M ${minX} ${bracketY + 6} L ${minX} ${bracketY} L ${maxX} ${bracketY} L ${maxX} ${bracketY + 6}`,
+      d: `M ${minX} ${bracketY + 5} L ${minX} ${bracketY} L ${maxX} ${bracketY} L ${maxX} ${bracketY + 5}`,
       fill: 'none',
       stroke: theme.strokeBright,
       'stroke-width': 1.5,
@@ -410,7 +410,7 @@ function buildHandOverlay(handData) {
     }));
     const spanTxt = createSvgEl('text', {
       x: centerX,
-      y: bracketY - 4,
+      y: bracketY - 3,
       'text-anchor': 'middle',
       fill: theme.strokeBright,
       'font-size': 10.5,
@@ -547,25 +547,44 @@ export function renderPianoKeyboard(container, voicing, options = {}) {
       'stroke-width': active ? 1.5 : 1,
     }));
 
-    // Middle C subtle indicator dot (when inactive, so it never overlaps active note label)
-    if (k.midi === 60 && !active) {
-      keyG.appendChild(createSvgEl('circle', {
-        cx: k.cx,
-        cy: k.y + k.h - 8,
-        r: 2.5,
-        fill: '#94a3b8',
-      }));
+    // Middle C subtle bottom diamond & crisp C4 badge when inactive (plus keyhole accent when active)
+    if (k.midi === 60) {
+      if (!active) {
+        keyG.appendChild(createSvgEl('rect', {
+          x: k.x + 1.5,
+          y: k.y + 1,
+          width: k.w - 3,
+          height: 5,
+          rx: 1,
+          fill: '#f43f5e',
+          opacity: 0.85,
+        }));
+        keyG.appendChild(createSvgEl('polygon', {
+          points: `${k.cx},${k.y + k.h - 14} ${k.cx + 4.5},${k.y + k.h - 9.5} ${k.cx},${k.y + k.h - 5} ${k.cx - 4.5},${k.y + k.h - 9.5}`,
+          fill: '#e11d48',
+        }));
+      } else {
+        keyG.appendChild(createSvgEl('rect', {
+          x: k.x + 2,
+          y: k.y + 1,
+          width: k.w - 4,
+          height: 5,
+          rx: 1,
+          fill: '#fda4af',
+        }));
+      }
     }
 
     // Octave C labels
     if (k.midi % 12 === 0 && !active) {
+      const isMidC = k.midi === 60;
       const cLbl = createSvgEl('text', {
         x: k.cx,
-        y: k.y + k.h - 18,
+        y: isMidC ? k.y + k.h - 20 : k.y + k.h - 16,
         'text-anchor': 'middle',
-        fill: '#78716c',
-        'font-size': 10,
-        'font-weight': 600,
+        fill: isMidC ? '#be123c' : '#78716c',
+        'font-size': isMidC ? 10.5 : 10,
+        'font-weight': isMidC ? 800 : 600,
       });
       cLbl.textContent = `C${Math.floor(k.midi / 12) - 1}`;
       keyG.appendChild(cLbl);
@@ -723,7 +742,75 @@ export function renderPianoKeyboard(container, voicing, options = {}) {
   });
   svg.appendChild(blackGroup);
 
-  // 3. Render Anatomical Top-Down Hand Overlays
+  // 3. Middle C (C4) Marker Pill above the fallboard (or directional edge pill if zoomed away)
+  const midCKey = LAYOUT.byMidi.get(60);
+  if (midCKey) {
+    const midGroup = createSvgEl('g', {
+      class: 'middle-c-marker',
+      'pointer-events': 'none',
+    });
+    const pillY = 21;
+    const pillH = 16;
+
+    if (midCKey.cx >= vbX + 26 && midCKey.cx <= vbX + vbW - 26) {
+      const pillW = 68;
+      const px = Math.max(vbX + 4, Math.min(vbX + vbW - pillW - 4, midCKey.cx - pillW / 2));
+      midGroup.appendChild(createSvgEl('rect', {
+        x: px,
+        y: pillY,
+        width: pillW,
+        height: pillH,
+        rx: 8,
+        fill: '#1e1b2e',
+        stroke: '#fb7185',
+        'stroke-width': 1.3,
+      }));
+      // Pointer triangle down to C4 key
+      midGroup.appendChild(createSvgEl('polygon', {
+        points: `${midCKey.cx},${KEY_TOP - 1} ${midCKey.cx - 4.5},${pillY + pillH} ${midCKey.cx + 4.5},${pillY + pillH}`,
+        fill: '#fb7185',
+      }));
+      const txt = createSvgEl('text', {
+        x: px + pillW / 2,
+        y: pillY + 11.5,
+        'text-anchor': 'middle',
+        fill: '#ffe4e6',
+        'font-size': 9.2,
+        'font-weight': 800,
+        'letter-spacing': '0.04em',
+      });
+      txt.textContent = '◆ MID C';
+      midGroup.appendChild(txt);
+    } else {
+      // Off-screen directional badge when zoomed onto another register
+      const isLeft = midCKey.cx < vbX + 26;
+      const pillW = 76;
+      const px = isLeft ? vbX + 6 : vbX + vbW - pillW - 6;
+      midGroup.appendChild(createSvgEl('rect', {
+        x: px,
+        y: pillY,
+        width: pillW,
+        height: pillH,
+        rx: 8,
+        fill: 'rgba(30, 27, 46, 0.92)',
+        stroke: '#fb7185',
+        'stroke-width': 1.2,
+      }));
+      const txt = createSvgEl('text', {
+        x: px + pillW / 2,
+        y: pillY + 11.5,
+        'text-anchor': 'middle',
+        fill: '#ffe4e6',
+        'font-size': 9,
+        'font-weight': 750,
+      });
+      txt.textContent = isLeft ? '◀ MID C (C4)' : 'MID C (C4) ▶';
+      midGroup.appendChild(txt);
+    }
+    svg.appendChild(midGroup);
+  }
+
+  // 4. Render Anatomical Top-Down Hand Overlays
   if (showHands && voicing) {
     const overlayGroup = createSvgEl('g', {
       class: 'hands-layer',

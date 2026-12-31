@@ -1,5 +1,5 @@
 // Piano Chord Studio — Offline-First Service Worker (GitHub Pages compatible)
-const CACHE_NAME = 'piano-chord-studio-v1';
+const CACHE_NAME = 'piano-chord-studio-v2';
 const ASSETS = [
   './',
   './index.html',
